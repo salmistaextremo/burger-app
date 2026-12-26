@@ -276,6 +276,22 @@ function applyBrandColors(baseColor) {
     return output;
   }
 
+  function pushSubscriptionMatchesKey(sub, vapid) {
+    try {
+      var current = sub && sub.options && sub.options.applicationServerKey;
+      if (!current) return false;
+      var a = new Uint8Array(current);
+      var b = urlBase64ToUint8Array(vapid);
+      if (a.length !== b.length) return false;
+      for (var i = 0; i < a.length; i++) {
+        if (a[i] !== b[i]) return false;
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   async function checkDriverPushState() {
     var banner = document.getElementById('driverNotifBanner');
     if (!banner) return;
@@ -284,7 +300,9 @@ function applyBrandColors(baseColor) {
     try {
       var reg = await navigator.serviceWorker.ready;
       var sub = await reg.pushManager.getSubscription();
-      banner.classList.toggle('hidden', !!sub);
+      var vapid = window.APP_CONFIG && window.APP_CONFIG.vapidPublicKey;
+      var matches = !!sub && !!vapid && pushSubscriptionMatchesKey(sub, vapid);
+      banner.classList.toggle('hidden', matches);
     } catch (e) {
       banner.classList.remove('hidden');
     }
@@ -313,6 +331,10 @@ function applyBrandColors(baseColor) {
 
       var reg = await navigator.serviceWorker.register('/sw.js');
       var sub = await reg.pushManager.getSubscription();
+      if (sub && !pushSubscriptionMatchesKey(sub, vapid)) {
+        try { await sub.unsubscribe(); } catch (e) {}
+        sub = null;
+      }
       if (!sub) {
         sub = await reg.pushManager.subscribe({
           userVisibleOnly: true,

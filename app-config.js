@@ -12,5 +12,5 @@ window.APP_CONFIG = {
   // Opcional: endpoint de la tasa USD -> Bs
   rateApiUrl: 'https://ve.dolarapi.com/v1/dolares/oficial',
   // Clave pública VAPID para notificaciones push (la privada va en Vercel)
-  vapidPublicKey: 'BDHlAuQ02TPgvwGnMg3ds61dqO51iNRG-Z0MxK9-5m5qvBA1f-Z-qt7cdHAPjtWRfsV1eB5MigqFn5FET3Yjctw'
+  vapidPublicKey: 'BLvZ5rm6-hpkF-cmnUpfQh5oMlJFUaYDK6X-CnCOoizp5YpXCoOJLgUM9EHoaNHGxvgcB4yhjS6o_zY3cTTRjyo'
 };
