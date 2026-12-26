@@ -49,6 +49,26 @@ vercel.json               CSP y cabeceras de seguridad
 icon-*.png, favicon.ico   Iconos
 ```
 
+## Seguridad P0 — administrador aislado
+
+El proyecto Supabase puede compartirse con otras apps. DLV Food no usa el rol `authenticated` a secas: usa una allowlist de administradores.
+
+1. Ejecuta `supabase/hardening-01.sql` (corregido: mantiene el `INSERT` de `orders` para `anon`) y `supabase/hardening-02.sql`.
+2. Ejecuta `supabase/12-p0-aislamiento-admin.sql`: crea `public.dlv_admins` y `private.is_dlv_admin()`, y cambia las políticas de DLV (pedidos, repartidores, configuración, push y comprobantes) para usar esa allowlist.
+3. Para agregar un administrador de DLV:
+
+```sql
+insert into public.dlv_admins(user_id)
+select id from auth.users where email = 'tu-correo@ejemplo.com'
+on conflict do nothing;
+```
+
+4. El registro público de Supabase debe estar cerrado (`Authentication → Email → Allow new users to sign up` desactivado) y `mailer_autoconfirm` en `false`.
+5. `public.dlv_admins` no es accesible por la API; solo la función `private.is_dlv_admin()` lo consulta.
+6. El bucket `tickets` ya no se usa. Si queda vacío, bórralo desde Storage.
+
+La migración 12 incluye el UID del admin actual de DLV Food; para otra instalación, reemplázalo o inserta el usuario por correo.
+
 ## Notas
 
 - La `anon key` de Supabase es pública por diseño. **La seguridad depende de las políticas RLS**: no pongas la tabla `drivers` ni `orders` en lectura abierta.

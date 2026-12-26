@@ -25,7 +25,9 @@ alter function public.rate_order(text, integer, text) set search_path = public, 
 
 -- 2) `anon` no necesita escribir catálogo/config ni tocar drivers
 revoke all on public.drivers from anon;
-revoke insert, update, delete, truncate, references, trigger on public.orders from anon;
+-- El cliente público crea pedidos como `anon`: debe conservar INSERT.
+-- No necesita SELECT directo; el seguimiento usa las RPC.
+revoke select, update, delete, truncate, references, trigger on public.orders from anon;
 revoke insert, update, delete, truncate, references, trigger on public.config from anon;
 revoke insert, update, delete, truncate, references, trigger on public.categories from anon;
 revoke insert, update, delete, truncate, references, trigger on public.products from anon;
