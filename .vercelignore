@@ -1,0 +1,8 @@
+supabase/
+scripts/
+android/
+www/
+tools/
+.github/
+ANDROID.md
+README.md

@@ -32,7 +32,8 @@ module.exports = async (req, res) => {
     }
 
     if (!webpush) {
-      return reply(res, 500, { error: 'web-push no disponible', detail: webpushLoadError && webpushLoadError.message });
+      console.error('web-push no cargó:', webpushLoadError && webpushLoadError.message);
+      return reply(res, 500, { error: 'Web Push no disponible' });
     }
 
     if (!VAPID_PUBLIC_KEY || !VAPID_PRIVATE_KEY || !VAPID_SUBJECT || !SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
@@ -42,7 +43,8 @@ module.exports = async (req, res) => {
     try {
       webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
     } catch (e) {
-      return reply(res, 500, { error: 'VAPID inválido', detail: e && e.message });
+      console.error('VAPID inválido:', e && e.message);
+      return reply(res, 500, { error: 'Configuración VAPID inválida' });
     }
 
     let body = req.body;
@@ -104,11 +106,13 @@ module.exports = async (req, res) => {
       }
       if (!r.ok) {
         const detail = await r.text();
-        return reply(res, 502, { error: 'No se pudieron leer las suscripciones', status: r.status, detail: detail.slice(0, 300) });
+        console.error('Supabase push_subscriptions respondió', r.status, detail.slice(0, 300));
+        return reply(res, 502, { error: 'No se pudieron leer las suscripciones' });
       }
       subs = await r.json();
     } catch (e) {
-      return reply(res, 502, { error: 'Error leyendo suscripciones', detail: e && e.message });
+      console.error('Error leyendo suscripciones:', e && e.message);
+      return reply(res, 502, { error: 'Error leyendo suscripciones' });
     }
 
     if (!Array.isArray(subs) || subs.length === 0) {
@@ -151,6 +155,7 @@ module.exports = async (req, res) => {
 
     return reply(res, 200, { sent, total: subs.length, removed, audience });
   } catch (err) {
-    return reply(res, 500, { error: 'Error interno', detail: err && err.message });
+    console.error('Error interno /api/push:', err && err.message);
+    return reply(res, 500, { error: 'Error interno' });
   }
 };
