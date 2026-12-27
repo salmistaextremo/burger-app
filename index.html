@@ -427,8 +427,9 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
   background:linear-gradient(to bottom,rgba(31,19,13,.14),transparent 32%,rgba(31,19,13,.20));
 }
 .sheet-close{
-  left:18px;right:auto;top:18px;width:44px;height:44px;border-radius:50%;
-  background:rgba(255,255,255,.95);z-index:6;font-size:18px;box-shadow:0 8px 20px rgba(31,19,13,.18);
+  position:sticky;top:16px;left:18px;right:auto;float:left;z-index:10;
+  margin:18px 0 -62px 18px;width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,.95);font-size:18px;box-shadow:0 8px 20px rgba(31,19,13,.18);
 }
 .dlv-sheet-badge{
   position:absolute;left:18px;bottom:36px;z-index:5;background:var(--brand);color:#fff;
@@ -1810,10 +1811,10 @@ function renderModal(){
   var total = (p.price + p.extras.filter(e => m.extras.includes(e.name)).reduce((a, e) => a + e.price, 0)) * m.qty;
   $("#modal").innerHTML = `
     <div class="sheet">
+      <button type="button" class="sheet-close" onclick="closeModal()" aria-label="Cerrar">✕</button>
       <div class="sheet-hero">
         ${img ? `<img src="${esc(img)}" alt="${esc(p.name)}">` : `<span class="dlv-sheet-emoji">${p.emoji || '🍔'}</span>`}
         ${p.badge ? `<span class="dlv-sheet-badge">${esc(p.badge)}</span>` : ''}
-        <button class="sheet-close" onclick="closeModal()" aria-label="Cerrar">✕</button>
       </div>
       <div class="sheet-body">
         <span class="dlv-modal-tag">${esc(catName)}</span>
