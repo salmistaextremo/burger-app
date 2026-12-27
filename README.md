@@ -31,6 +31,9 @@ Es una PWA instalable, sin build ni framework: HTML + CSS + JS y Supabase.
 - Métodos de pago y sus datos (Pago Móvil, transferencia, Zelle, efectivo, tarjeta).
 - Categorías, productos, extras, disponibilidad y repartidores.
 - **Menú del cliente**: carrusel automático con una foto por categoría (tomada de los platos) y estrellas por plato, calculadas con las calificaciones de los pedidos que incluyen ese producto. En una instalación con pedidos existentes, aplica `supabase/15-product-ratings.sql`.
+- **Carrito y checkout**: tarjetas con foto, extras, nota de cocina y stepper; resumen con delivery por zona; checkout con datos del cliente, Delivery/Retiro, ubicación GPS, Pago Móvil con datos copiables, comprobante, resumen y confirmación por WhatsApp. Se conservan las validaciones y el mensaje de WhatsApp.
+- **Seguimiento y calificación**: estado del pedido, total y método de pago, línea de tiempo de las etapas y CTA para confirmar recepción y calificar. El modal de calificación usa el mismo estilo visual.
+- **Repartidor**: login y panel rediseñados con tarjetas de pedido, llamada/WhatsApp al cliente, mapa, total y pago; conserva sesiones, RPCs, refresco cada 10 s y push.
 - **Delivery por distancia**: tarifa Urbana hasta 4 km y Extra Urbana más lejos, calculada con el GPS del cliente. La ubicación de la tienda se configura en el admin.
 - Reglas de pago: retiro acepta todos los métodos; delivery solo métodos anticipados (no efectivo/tarjeta) y exige comprobante.
 

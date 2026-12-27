@@ -3,7 +3,7 @@
 // Los datos de Supabase y los recursos de terceros NUNCA se interceptan: los maneja el navegador.
 // La librería de Supabase es local (/vendor) para no depender de CDNs externos.
 
-const VERSION = 'dlv-v7';
+const VERSION = 'dlv-v8';
 const SHELL_CACHE = 'shell-' + VERSION;
 const RUNTIME_CACHE = 'runtime-' + VERSION;
 const OFFLINE_URL = '/index.html';

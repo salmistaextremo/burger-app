@@ -580,6 +580,208 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
   .dlv-sheet-total #mUnit{font-size:19px}
   .dlv-add-cart{font-size:13px;padding:14px 9px}
 }
+
+/* =========================================================
+   FASE 3 — CARRITO, CHECKOUT, SEGUIMIENTO Y CALIFICACIÓN
+   ========================================================= */
+#view-cart, #view-checkout, #view-tracking { padding:0; }
+#cartList, #cartTotals, #cartActions { padding:0; }
+.dlv-page { padding: 14px 20px 26px; }
+.dlv-page-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin:2px 0 14px; }
+.dlv-page-head > div { flex:1; min-width:0; }
+.dlv-page-head h2 { margin:0; font-size:24px; line-height:1.12; font-weight:900; letter-spacing:-.6px; color:var(--ink); }
+.dlv-page-head p { margin:6px 0 0; font-size:13px; line-height:1.45; color:var(--muted); }
+.dlv-checkout-head { flex-wrap:nowrap; }
+.dlv-count-pill { flex:none; display:inline-flex; align-items:center; padding:8px 12px; border-radius:999px; background:var(--brand-soft); color:var(--brand); font-size:11.5px; font-weight:800; margin-top:2px; white-space:nowrap; }
+.dlv-back-link { flex:none; border:none; background:none; color:var(--brand); font-family:inherit; font-size:12px; font-weight:800; cursor:pointer; padding:6px 0 6px 8px; margin-top:2px; white-space:nowrap; }
+
+/* Carrito */
+.dlv-ci { background:var(--surface); border-radius:24px; padding:14px; display:grid; grid-template-columns:72px minmax(0,1fr); gap:12px; box-shadow:0 8px 24px rgba(82,42,18,.08); margin-bottom:12px; }
+.dlv-ci-img { width:72px; height:72px; border-radius:18px; overflow:hidden; background:var(--surface-2); display:grid; place-items:center; align-self:start; }
+.dlv-ci-img img { width:100%; height:100%; object-fit:cover; display:block; }
+.dlv-ci-emoji { font-size:30px; opacity:.55; }
+.dlv-ci-main { min-width:0; }
+.dlv-ci-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.dlv-ci-top h3 { margin:0; font-size:15.5px; line-height:1.22; font-weight:800; letter-spacing:-.2px; color:var(--ink); }
+.dlv-ci-price { flex:none; text-align:right; font-size:16px; font-weight:900; color:var(--ink); line-height:1.1; letter-spacing:-.2px; }
+.dlv-ci-price .price-ves { font-size:9px !important; font-weight:500; color:var(--muted); margin-top:2px; }
+.dlv-ci-extras { margin:3px 0 0; font-size:11.5px; line-height:1.4; color:var(--muted); }
+.dlv-ci-note { display:inline-flex; align-items:center; margin-top:6px; padding:5px 9px; border-radius:999px; background:var(--brand-soft); color:var(--brand); font-size:10.5px; font-weight:700; line-height:1.2; max-width:100%; }
+.dlv-ci-foot { display:flex; align-items:flex-end; justify-content:flex-end; margin-top:8px; }
+.dlv-cart-stepper { padding:3px; gap:2px; }
+.dlv-cart-stepper button { width:32px; height:32px; font-size:19px; }
+.dlv-cart-stepper span { min-width:26px; font-size:15px; }
+.dlv-add-more { display:flex; width:100%; max-width:300px; margin:2px auto 14px; align-items:center; justify-content:center; gap:6px; padding:12px 16px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); color:var(--brand); font-family:inherit; font-size:13px; font-weight:800; cursor:pointer; box-shadow:0 4px 14px rgba(82,42,18,.05); }
+.dlv-add-more:active { transform:scale(.985); }
+.dlv-empty { text-align:center; background:var(--surface); border-radius:26px; padding:30px 20px; box-shadow:0 8px 24px rgba(82,42,18,.08); }
+.dlv-empty-ico { font-size:44px; margin-bottom:8px; opacity:.8; }
+.dlv-empty h3 { font-size:18px; font-weight:900; margin:0 0 6px; color:var(--ink); }
+.dlv-empty p { font-size:13px; color:var(--muted); margin:0 0 18px; line-height:1.5; }
+.dlv-empty .dlv-cta { width:auto; padding:12px 22px; display:inline-flex; }
+.dlv-cta { width:100%; border:none; border-radius:999px; padding:16px 18px; background:var(--brand); color:#fff; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; box-shadow:0 10px 24px rgba(255,90,31,.28); display:flex; align-items:center; justify-content:center; gap:8px; line-height:1.2; }
+.dlv-cta:active { transform:scale(.985); }
+.dlv-cta:disabled { opacity:.65; cursor:not-allowed; }
+.dlv-cta svg { width:19px; height:19px; display:block; flex:none; }
+.dlv-cta-green { background:#1EA654; box-shadow:0 10px 24px rgba(30,166,84,.26); }
+.dlv-secure-note { text-align:center; margin:10px 0 0; font-size:11px; font-weight:600; color:var(--muted); }
+
+/* Resumen compartido (carrito y checkout) */
+.dlv-summary { background:var(--surface); border-radius:26px; padding:18px; box-shadow:0 10px 28px rgba(82,42,18,.08); margin:2px 0 12px; }
+.dlv-summary-head { font-size:16px; font-weight:900; color:var(--ink); margin:0 0 6px; letter-spacing:-.2px; }
+.dlv-sum-row { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:7px 0; font-size:13px; color:var(--muted); font-weight:500; line-height:1.3; }
+.dlv-sum-row > span { padding-top:2px; }
+.dlv-sum-val { text-align:right; color:var(--ink); font-size:16px; font-weight:800; line-height:1.2; flex:none; }
+.dlv-sum-val .price-ves { font-size:9.5px !important; font-weight:500; color:var(--muted); margin-top:2px; }
+.dlv-sum-divider { border-top:1.5px dashed var(--line); margin:8px 0 6px; }
+.dlv-sum-total { padding-top:4px; }
+.dlv-sum-total > span { font-size:18px; font-weight:900; color:var(--ink); padding-top:4px; }
+.dlv-sum-total .dlv-sum-val { font-size:26px; font-weight:900; letter-spacing:-.6px; line-height:1.05; }
+.dlv-sum-total .dlv-sum-val .price-ves { font-size:11px !important; }
+#cartActions { margin-top:8px; }
+
+/* Checkout */
+.dlv-form-card { background:var(--surface); border-radius:24px; padding:16px; box-shadow:0 8px 24px rgba(82,42,18,.08); margin-bottom:12px; }
+.dlv-form-card .field { margin-bottom:14px; }
+.dlv-form-card .field:last-child { margin-bottom:0; }
+#view-checkout .field { margin-bottom:14px; }
+#view-checkout .field label { display:block; font-size:12.5px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+#view-checkout .field input, #view-checkout .field select { width:100%; padding:13px 14px; border-radius:14px; border:1.5px solid var(--line); background:var(--bg); font-size:14px; font-family:inherit; outline:none; color:var(--ink); font-weight:600; box-shadow:none; transition:.2s; }
+#view-checkout .field input::placeholder { color:#A58C7A; font-weight:400; }
+#view-checkout .field input:focus, #view-checkout .field select:focus { border-color:var(--brand); background:var(--surface); box-shadow:0 0 0 3px var(--brand-soft); }
+#view-checkout .field .err { display:none; color:var(--danger); font-size:11px; margin-top:6px; font-weight:600; }
+#view-checkout .field.invalid .err { display:block; }
+#view-checkout .field.invalid input, #view-checkout .field.invalid select { border-color:var(--danger); box-shadow:0 0 0 3px rgba(239,68,68,.12); }
+#view-checkout .otype-label { flex:1; display:block; padding:0; border-radius:999px; background:transparent; box-shadow:none; text-align:center; color:var(--muted); font-weight:800; cursor:pointer; }
+#view-checkout .otype-label:has(input:checked) { background:transparent; color:var(--muted); }
+#view-checkout .otype-label span { display:flex; align-items:center; justify-content:center; min-height:46px; padding:10px 8px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); color:var(--muted); font-size:12.5px; font-weight:800; text-align:center; transition:.2s; }
+#view-checkout .otype-label input:checked + span { background:var(--brand); border-color:var(--brand); color:#fff; box-shadow:0 6px 14px rgba(255,90,31,.22); }
+.dlv-otype-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:2px; }
+#view-checkout .location-card { height:auto; min-height:64px; border-radius:18px; background:var(--bg); background-image:none; display:flex; align-items:center; justify-content:center; padding:11px 12px; box-shadow:none; border:1.5px solid var(--line); overflow:visible; }
+#view-checkout .location-card::after { display:none; }
+#view-checkout .location-card.captured { background:#ECFDF5; border-color:#A7F3D0; }
+#view-checkout .location-card.invalid { border-color:var(--danger); box-shadow:0 0 0 3px rgba(239,68,68,.12); }
+#view-checkout .location-card-content { display:flex; flex-direction:row; align-items:center; gap:10px; width:100%; padding:0; text-align:left; color:var(--ink); font-size:13px; font-weight:700; }
+.dlv-loc-ico { width:36px; height:36px; flex:none; border-radius:12px; display:grid; place-items:center; background:var(--brand-soft); color:var(--brand); }
+.location-card.captured .dlv-loc-ico { background:#DCFCE7; color:var(--ok); }
+.dlv-loc-ico svg { width:19px; height:19px; display:block; }
+.dlv-loc-copy { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.dlv-loc-copy b { font-size:13px; font-weight:800; color:var(--ink); }
+.location-card.captured .dlv-loc-copy b { color:var(--ok); }
+.dlv-loc-copy small { font-size:10.5px; font-weight:600; color:var(--muted); line-height:1.35; }
+.dlv-loc-map { flex:none; color:var(--ok); font-size:11px; font-weight:800; text-decoration:none; white-space:nowrap; padding:6px 0 6px 4px; }
+.dlv-loc-arrow { color:var(--brand); font-weight:800; font-size:16px; padding-left:4px; }
+#locationStatus { font-size:11px; margin-top:8px; text-align:left; font-weight:600; line-height:1.4; }
+#view-checkout #paySelect { width:100%; padding:13px 40px 13px 14px; border-radius:14px; border:1.5px solid var(--line); background-color:var(--bg); font-size:14px; font-weight:700; color:var(--ink); font-family:inherit; outline:none; -webkit-appearance:none; appearance:none; box-shadow:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A6F5C' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; background-size:14px; }
+#view-checkout #paySelect:focus { border-color:var(--brand); background-color:var(--surface); }
+.dlv-pay-field .pay-details { display:none; margin-top:10px; }
+.dlv-pay-field .pay-details.show { display:block; }
+.dlv-pay-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; }
+.dlv-pay-cell { font-size:12px; color:var(--muted); line-height:1.4; min-width:0; }
+.dlv-pay-cell span { color:var(--muted); }
+.dlv-pay-cell b { color:var(--ink); font-weight:700; word-break:break-word; }
+.dlv-pay-foot { display:flex; justify-content:flex-end; margin-top:6px; }
+.dlv-pay-copy { border:none; background:var(--brand); color:#fff; border-radius:999px; padding:7px 12px; font-family:inherit; font-size:11px; font-weight:800; cursor:pointer; box-shadow:0 4px 10px rgba(255,90,31,.22); }
+.dlv-pay-copy:active { transform:scale(.97); }
+#proofField { margin:0 0 12px; }
+#view-checkout #proofField > label { display:block; font-size:12.5px; font-weight:700; color:var(--ink); margin:0 0 6px; }
+#view-checkout .proof-picker { min-height:78px; border-radius:18px; background:var(--bg); border:1.5px solid #E0CAB9; display:flex; align-items:center; justify-content:center; padding:12px; }
+#view-checkout .proof-picker .placeholder { display:flex; align-items:center; justify-content:center; gap:8px; color:var(--muted); }
+#view-checkout .proof-picker .placeholder p { margin:0; font-size:12.5px; font-weight:600; color:var(--muted); }
+#view-checkout .proof-picker .placeholder svg { color:#B79A85; flex:none; }
+#view-checkout .proof-preview { border-radius:18px; }
+#checkoutSummary { margin:0 0 12px; }
+#checkoutSummary .dlv-summary { margin:0; padding:16px; }
+#view-checkout #btnConfirm { margin-top:2px; width:100%; border-radius:999px; padding:16px; background:#1EA654; font-size:15px; font-weight:800; box-shadow:0 10px 24px rgba(30,166,84,.28); }
+#view-checkout #btnConfirm:active { transform:scale(.985); }
+#view-checkout #btnConfirm:disabled { opacity:.65; cursor:not-allowed; }
+
+/* Seguimiento */
+.dlv-track-card { background:var(--surface); border-radius:26px; padding:18px; box-shadow:0 10px 28px rgba(82,42,18,.08); margin-bottom:12px; }
+.dlv-track-kicker { font-size:10px; font-weight:800; letter-spacing:.9px; text-transform:uppercase; color:var(--brand); }
+.dlv-track-code { font-size:32px; font-weight:900; letter-spacing:-1px; margin:2px 0 10px; color:var(--ink); line-height:1.05; word-break:break-word; }
+.dlv-track-status { display:inline-flex; align-items:center; gap:7px; padding:8px 13px; border-radius:999px; background:var(--brand-soft); color:var(--brand); font-size:12px; font-weight:800; line-height:1.2; }
+.dlv-track-status::before { content:''; width:7px; height:7px; border-radius:50%; background:currentColor; flex:none; }
+.dlv-track-status.done { background:#ECFDF5; color:var(--ok); }
+.dlv-track-bar { height:7px; border-radius:999px; background:var(--line); margin-top:16px; overflow:hidden; }
+.dlv-track-bar i { display:block; height:100%; border-radius:999px; background:var(--brand); transition:width .6s cubic-bezier(.2,.9,.3,1); }
+.dlv-track-bar.done i { background:var(--ok); }
+.dlv-track-meta { display:flex; justify-content:space-between; gap:12px; margin-top:14px; }
+.dlv-track-meta > div { display:flex; flex-direction:column; gap:3px; min-width:0; }
+.dlv-track-meta > div:last-child { text-align:right; align-items:flex-end; }
+.dlv-track-meta span { font-size:9px; font-weight:800; letter-spacing:.7px; text-transform:uppercase; color:var(--muted); }
+.dlv-track-meta b { font-size:17px; font-weight:900; color:var(--ink); line-height:1.2; }
+.dlv-track-meta > div:first-child b { font-size:20px; }
+.dlv-track-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+.dlv-track-head h3 { margin:0; font-size:16px; font-weight:900; letter-spacing:-.2px; color:var(--ink); }
+.dlv-live { display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:800; color:var(--ok); }
+.dlv-live::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--ok); }
+.dlv-steps { margin-top:4px; }
+.dlv-step { display:flex; gap:12px; padding:7px 0; position:relative; }
+.dlv-step-rail { position:relative; width:32px; flex:none; display:flex; justify-content:center; }
+.dlv-step:not(:last-child) .dlv-step-rail::after { content:''; position:absolute; top:32px; bottom:-26px; left:50%; width:3px; transform:translateX(-50%); background:var(--line); z-index:1; border-radius:2px; }
+.dlv-step.done:not(:last-child) .dlv-step-rail::after { background:var(--ok); }
+.dlv-step-dot { width:30px; height:30px; border-radius:50%; display:grid; place-items:center; position:relative; z-index:2; background:var(--surface-2); color:var(--muted); border:2px solid var(--line); font-size:12px; font-weight:800; flex:none; }
+.dlv-step.done .dlv-step-dot { background:var(--ok); border-color:var(--ok); color:#fff; }
+.dlv-step.active .dlv-step-dot { background:var(--brand); border-color:var(--brand); color:#fff; box-shadow:0 0 0 4px var(--brand-soft); }
+.dlv-step-dot svg { width:15px; height:15px; display:block; }
+.dlv-step.active .dlv-step-dot::after { content:''; width:7px; height:7px; border-radius:50%; background:#fff; }
+.dlv-step-copy { padding:1px 0 4px; min-width:0; }
+.dlv-step-copy h5 { margin:0; font-size:14px; font-weight:800; color:var(--ink); line-height:1.3; }
+.dlv-step-copy p { margin:3px 0 0; font-size:11.5px; color:var(--muted); line-height:1.4; }
+.dlv-step:not(.done):not(.active) .dlv-step-copy { opacity:.65; }
+.dlv-lookup-card { background:var(--surface); border-radius:26px; padding:16px; box-shadow:0 8px 24px rgba(82,42,18,.08); margin-bottom:12px; }
+.dlv-lookup-card h3 { display:flex; align-items:center; gap:7px; margin:0 0 6px; font-size:16px; font-weight:900; color:var(--ink); }
+.dlv-lookup-card h3 svg { color:var(--brand); flex:none; }
+.dlv-lookup-card p { margin:0 0 10px; font-size:12px; color:var(--muted); line-height:1.45; }
+.dlv-lookup-row { display:flex; gap:8px; width:100%; }
+.dlv-lookup-row input { flex:1; min-width:0; padding:13px 14px; border-radius:14px; border:1.5px solid var(--line); background:var(--bg); font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:.8px; outline:none; color:var(--ink); font-family:inherit; }
+.dlv-lookup-row input::placeholder { color:#A58C7A; font-weight:500; }
+.dlv-lookup-row input:focus { border-color:var(--brand); background:var(--surface); box-shadow:0 0 0 3px var(--brand-soft); }
+.dlv-lookup-row button { flex:none; padding:0 18px; min-height:46px; border-radius:14px; border:none; background:var(--brand); color:#fff; font-family:inherit; font-weight:800; font-size:13px; cursor:pointer; white-space:nowrap; box-shadow:0 6px 14px rgba(255,90,31,.22); }
+.dlv-lookup-row button:active { transform:scale(.97); }
+#trackAction { margin-top:0; }
+#trackAction .dlv-cta { margin-bottom:10px; }
+.dlv-page .state-container { background:var(--surface); border-radius:26px; box-shadow:0 8px 24px rgba(82,42,18,.08); padding:28px 16px; }
+.dlv-page .state-title { color:var(--ink); }
+.dlv-page .state-desc { color:var(--muted); }
+
+/* Modal de calificación */
+#ratingModal .rating-box { background:var(--surface); border-radius:30px; padding:22px; max-width:390px; text-align:left; box-shadow:0 24px 60px rgba(31,19,13,.28); }
+.dlv-rate-top { display:flex; gap:12px; align-items:flex-start; margin-bottom:14px; }
+.dlv-rate-badge { width:44px; height:44px; border-radius:15px; background:var(--brand-soft); color:#FFB020; display:grid; place-items:center; font-size:24px; line-height:1; flex:none; }
+.dlv-rate-top h3 { margin:0 0 4px; font-size:20px; font-weight:900; letter-spacing:-.4px; color:var(--ink); line-height:1.15; }
+.dlv-rate-top p { margin:0; font-size:12px; color:var(--muted); line-height:1.45; }
+.dlv-rate-stars, #starsContainer { display:flex; justify-content:center; gap:8px; margin:6px 0 14px; }
+#ratingModal .star { border:none; background:none; padding:0; margin:0; font-size:38px; line-height:1; color:#E7D7CB; cursor:pointer; transition:transform .15s ease,color .15s ease; font-family:inherit; -webkit-tap-highlight-color:transparent; }
+#ratingModal .star.on { color:#FFB020; text-shadow:0 0 16px rgba(255,176,32,.35); }
+#ratingModal #ratingComment { width:100%; padding:13px 14px; border-radius:16px; border:1.5px solid var(--line); background:var(--bg); font-family:inherit; font-size:13px; color:var(--ink); resize:none; outline:none; margin-bottom:12px; line-height:1.5; }
+#ratingModal #ratingComment:focus { border-color:var(--brand); background:var(--surface); box-shadow:0 0 0 3px var(--brand-soft); }
+#ratingModal #ratingComment::placeholder { color:#A58C7A; }
+#ratingModal .btn-rate-submit { width:100%; padding:15px 16px; border-radius:999px; border:none; background:var(--brand); color:#fff; font-family:inherit; font-size:14px; font-weight:800; cursor:pointer; box-shadow:0 10px 24px rgba(255,90,31,.26); }
+#ratingModal .btn-rate-submit:active { transform:scale(.985); }
+#ratingModal .btn-rate-submit:disabled { opacity:.65; cursor:not-allowed; }
+#ratingModal .btn-rate-close { width:100%; padding:12px 14px; margin-top:4px; border-radius:999px; border:none; background:transparent; color:var(--muted); font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+.dlv-rate-success { text-align:center; padding:12px 4px 6px; }
+.dlv-rate-success-ico { width:64px; height:64px; border-radius:50%; margin:0 auto 12px; display:grid; place-items:center; background:#ECFDF5; color:var(--ok); }
+.dlv-rate-success-ico svg { width:30px; height:30px; display:block; }
+.dlv-rate-success h3 { margin:0 0 6px; font-size:21px; font-weight:900; color:var(--ok); letter-spacing:-.3px; }
+.dlv-rate-success p { margin:0; font-size:13px; color:var(--muted); line-height:1.5; }
+
+@media (max-width:380px){
+  .dlv-page { padding:12px 16px 22px; }
+  .dlv-page-head h2 { font-size:22px; }
+  .dlv-page-head p { font-size:12px; }
+  .dlv-ci { grid-template-columns:62px minmax(0,1fr); padding:12px; gap:10px; }
+  .dlv-ci-img { width:62px; height:62px; border-radius:16px; }
+  .dlv-ci-top h3 { font-size:14.5px; }
+  .dlv-ci-price { font-size:15px; }
+  .dlv-summary { padding:16px; }
+  .dlv-sum-total .dlv-sum-val { font-size:24px; }
+  .dlv-form-card { padding:14px; }
+  .dlv-track-card { padding:16px; }
+  .dlv-track-code { font-size:28px; }
+  .dlv-lookup-row button { padding:0 14px; }
+}
 </style>
 </head>
 <body>
@@ -652,91 +854,125 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
       </div>
     </section>
     
-    <section id="view-cart" class="view hidden"><div id="cartList"></div><div id="cartTotals"></div><div id="cartActions" style="padding-bottom:20px;"></div></section>
+    <section id="view-cart" class="view hidden">
+      <div class="dlv-page">
+        <div class="dlv-page-head">
+          <div><h2>Tu carrito</h2><p>Revisa tu pedido antes de continuar.</p></div>
+          <span class="dlv-count-pill" id="cartCountPill">0 productos</span>
+        </div>
+        <div id="cartList"></div>
+        <button type="button" class="dlv-add-more hidden" id="cartAddMore" onclick="openMenuAll()">+ Agregar más productos</button>
+        <div id="cartTotals"></div>
+        <div id="cartActions"></div>
+      </div>
+    </section>
 
     <section id="view-checkout" class="view hidden">
-      <div style="padding: 0 20px;">
-        <h2 style="font-size:24px;font-weight:900;margin:0 0 8px;letter-spacing:-.5px">Finalizar pedido</h2>
-        <p style="font-size:14px;color:var(--muted);margin:0 0 24px;line-height:1.5">Completa tus datos. Al confirmar se abrirá WhatsApp con el resumen.</p>
-        
-        <div class="field" id="f-name-w"><label>Nombre y apellido *</label><input id="f-name" type="text" placeholder="Ej: María Rodríguez" maxlength="60" autocomplete="name" aria-label="Nombre y apellido"><div class="err">Ingresa tu nombre</div></div>
-        <div class="field" id="f-phone-w"><label>Teléfono / WhatsApp *</label><input id="f-phone" type="tel" placeholder="Ej: 0412 123 4567" maxlength="20" inputmode="tel" autocomplete="tel" aria-label="Teléfono o WhatsApp"><div class="err">Ingresa un teléfono válido</div></div>
-        
-        <div class="field">
-          <label>¿Cómo lo quieres? *</label>
-          <div style="display:flex; gap:10px;">
-            <label class="otype-label">
-              <input type="radio" name="otype" value="delivery" checked onchange="updateOrderType()" style="display:none;">
-              <span>🛵 Delivery</span>
-            </label>
-            <label class="otype-label">
-              <input type="radio" name="otype" value="pickup" onchange="updateOrderType()" style="display:none;">
-              <span>🏪 Retiro en tienda</span>
-            </label>
+      <div class="dlv-page dlv-checkout">
+        <div class="dlv-page-head dlv-checkout-head">
+          <div>
+            <h2>Finalizar pedido</h2>
+            <p>Completa tus datos. Al confirmar se abrirá WhatsApp con el resumen.</p>
           </div>
-        </div>
-        
-        <div id="addressBlock">
-          <div class="field">
-            <label>Ubicación de entrega *</label>
-            <div id="locationCard" class="location-card" onclick="getLocation()">
-               <div class="location-card-content" id="locationCardContent">
-                   <span class="icon">📍</span>
-                   <span>Enviar mi ubicación en tiempo real</span>
-               </div>
-            </div>
-            <div id="locationStatus" style="font-size:12px; color:var(--muted); margin-top:10px; display:none; font-weight:600; text-align:center;"></div>
-          </div>
-          <div class="field" id="deliveryZoneBlock" style="display:none;">
-            <label>Costo de envío</label>
-            <div id="deliveryZoneOptions" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
-          </div>
-          <div class="field" id="f-ref-w"><label>Punto de referencia (opcional)</label><input id="f-ref" type="text" placeholder="Ej: frente a la panadería" maxlength="120" aria-label="Punto de referencia"><div class="err">Revisa el punto de referencia</div></div>
+          <button type="button" class="dlv-back-link" onclick="go('cart')">← Volver al carrito</button>
         </div>
 
-        <div class="field">
-          <label>Método de pago *</label>
-          <select id="paySelect" style="width:100%;padding:16px;border-radius:16px;border:2px solid transparent;background:var(--surface);font-size:15px;font-family:inherit;outline:none;color:var(--ink);transition:.2s;box-shadow:var(--shadow-sm);font-weight:500;-webkit-appearance:none;appearance:none;background-image:url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%239CA3AF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E');background-repeat:no-repeat;background-position:right 16px top 50%;background-size:12px auto;"></select>
-          <div class="pay-details" id="payDetails"></div>
-        </div>
+        <section class="dlv-form-card" aria-label="Tus datos">
+          <div class="field" id="f-name-w">
+            <label for="f-name">Nombre y apellido *</label>
+            <input id="f-name" type="text" placeholder="Ej: María Rodríguez" maxlength="60" autocomplete="name" aria-label="Nombre y apellido">
+            <div class="err">Ingresa tu nombre</div>
+          </div>
+          <div class="field" id="f-phone-w">
+            <label for="f-phone">Teléfono / WhatsApp *</label>
+            <input id="f-phone" type="tel" placeholder="Ej: 0412 123 4567" maxlength="20" inputmode="tel" autocomplete="tel" aria-label="Teléfono o WhatsApp">
+            <div class="err">Ingresa un teléfono válido</div>
+          </div>
+        </section>
+
+        <section class="dlv-form-card" aria-label="Entrega">
+          <div class="field dlv-otype-field">
+            <label>¿Cómo lo quieres? *</label>
+            <div class="dlv-otype-row">
+              <label class="otype-label">
+                <input type="radio" name="otype" value="delivery" checked onchange="updateOrderType()" style="display:none;">
+                <span>Delivery</span>
+              </label>
+              <label class="otype-label">
+                <input type="radio" name="otype" value="pickup" onchange="updateOrderType()" style="display:none;">
+                <span>Retiro en tienda</span>
+              </label>
+            </div>
+          </div>
+          <div id="addressBlock">
+            <div class="field">
+              <label>Ubicación de entrega *</label>
+              <div id="locationCard" class="location-card" onclick="getLocation()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();getLocation();}">
+                <div class="location-card-content" id="locationCardContent"></div>
+              </div>
+              <div id="locationStatus" style="display:none;"></div>
+            </div>
+            <div class="field" id="f-ref-w">
+              <label for="f-ref">Punto de referencia (opcional)</label>
+              <input id="f-ref" type="text" placeholder="Ej: frente a la panadería" maxlength="120" aria-label="Punto de referencia">
+              <div class="err">Revisa el punto de referencia</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dlv-form-card" aria-label="Pago">
+          <div class="field dlv-pay-field">
+            <label for="paySelect">Método de pago *</label>
+            <select id="paySelect" aria-label="Método de pago"></select>
+            <div class="pay-details" id="payDetails"></div>
+          </div>
+        </section>
 
         <div class="proof-field" id="proofField">
-          <label style="margin-top:16px">Comprobante de pago</label>
+          <label for="proofFile">Comprobante de pago</label>
           <div id="proofPickerWrap">
             <div class="proof-picker" id="proofPicker" onclick="document.getElementById('proofFile').click()">
               <input type="file" accept="image/*" id="proofFile" onchange="handleProofUpload(event)">
-              <div class="placeholder"><span class="emoji">📷</span><p>Toca para subir el comprobante</p></div>
+              <div class="placeholder">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+                <p>Toca para subir el comprobante</p>
+              </div>
             </div>
           </div>
           <div id="proofPreviewWrap" class="hidden">
             <div class="proof-preview">
               <img id="proofImg" alt="Comprobante">
               <span class="proof-badge">✓ Listo</span>
-              <button class="proof-remove" onclick="clearProof()">✕</button>
+              <button type="button" class="proof-remove" onclick="clearProof()" aria-label="Quitar comprobante">✕</button>
             </div>
           </div>
           <div id="proofError" class="inline-error"></div>
         </div>
 
         <div id="checkoutSummary"></div>
-        
-        <button class="btn btn-wa" id="btnConfirm" style="margin-top:24px" onclick="submitOrder()"><span style="font-size:20px">📲</span> Confirmar por WhatsApp</button>
-        <button class="btn btn-ghost" style="margin-top:12px; background:transparent; box-shadow:none;" onclick="go('cart')">← Volver al carrito</button>
+        <button class="btn btn-wa" id="btnConfirm" onclick="submitOrder()">Confirmar por WhatsApp</button>
       </div>
     </section>
 
     <section id="view-tracking" class="view hidden">
-      <div id="trackDynamic"></div>
-      <div style="padding: 0 20px;">
-        <div style="background:var(--surface); border-radius:24px; padding:24px; box-shadow:var(--shadow-sm); margin-top:24px;">
-          <h4 style="margin:0 0 8px; font-size:18px; font-weight:800;">🔍 Rastrear otro pedido</h4>
-          <p style="margin:0 0 16px; font-size:14px; color:var(--muted);">Escribe el número de pedido (ej: A-7K2M9Q).</p>
-          <div style="display:flex; gap:10px; width:100%;">
-            <input id="lookupInput" placeholder="A-7K2M9Q" maxlength="8" autocapitalize="characters" autocomplete="off" aria-label="Número de pedido" style="flex:1; min-width:0; padding:16px; border-radius:16px; border:none; background:var(--bg); font-size:15px; font-weight:700; text-transform:uppercase; letter-spacing:1px; outline:none;">
-            <button onclick="lookupOrder()" style="padding:0 20px; border-radius:16px; border:none; background:var(--brand); color:#fff; font-weight:800; font-size:14px; cursor:pointer; flex-shrink:0; white-space:nowrap;">Buscar</button>
+      <div class="dlv-page">
+        <div class="dlv-page-head">
+          <div><h2>Tu pedido</h2><p>Sigue el estado de tu pedido en tiempo real.</p></div>
+        </div>
+        <div id="trackDynamic"></div>
+        <div class="dlv-lookup-card" id="trackLookup">
+          <h3>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            Rastrear otro pedido
+          </h3>
+          <p>Escribe el número de pedido (ej: A-7K2M9Q).</p>
+          <div class="dlv-lookup-row">
+            <input id="lookupInput" placeholder="A-7K2M9Q" maxlength="8" autocapitalize="characters" autocomplete="off" aria-label="Número de pedido">
+            <button type="button" onclick="lookupOrder()">Buscar</button>
           </div>
           <div id="lookupError" class="inline-error"></div>
         </div>
+        <div id="trackAction"></div>
       </div>
     </section>
 
@@ -1458,41 +1694,62 @@ function saveCart() { localStorage.setItem('ff_cart_client', JSON.stringify(stat
 function saveName(n) { state.clientName = n; localStorage.setItem('ff_client_name', n); }
 function openWhatsApp() { window.open(`https://wa.me/${CONFIG.whatsapp}?text=Hola,%20necesito%20ayuda%20con%20mi%20pedido`, '_blank', 'noopener'); }
 
+var DLV_LOC_PIN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>';
+var DLV_LOC_CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+var DLV_LOC_WAIT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+
+function renderLocationCard() {
+  var card = document.getElementById("locationCard");
+  var content = document.getElementById("locationCardContent");
+  var statusEl = document.getElementById("locationStatus");
+  if (!card || !content) return;
+  card.classList.toggle("captured", !!state.userLocationUrl);
+  if (state.userLocationUrl) {
+    var sub = "Ubicación lista";
+    if (state.deliveryZone) {
+      sub = "A " + Number(state.deliveryZone.distance).toFixed(1) + " km · tarifa " + state.deliveryZone.name + " · " + CONFIG.currency + Number(state.deliveryZone.fee).toFixed(2);
+    }
+    content.innerHTML = `<span class="dlv-loc-ico" aria-hidden="true">${DLV_LOC_CHECK_SVG}</span><span class="dlv-loc-copy"><b>Ubicación enviada</b><small>${esc(sub)}</small></span><a class="dlv-loc-map" href="${esc(state.userLocationUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Ver mapa →</a>`;
+    if (statusEl) { statusEl.style.display = "none"; statusEl.innerHTML = ""; }
+  } else {
+    content.innerHTML = `<span class="dlv-loc-ico" aria-hidden="true">${DLV_LOC_PIN_SVG}</span><span class="dlv-loc-copy"><b>Enviar mi ubicación en tiempo real</b><small>Toca aquí para compartir tu GPS</small></span><span class="dlv-loc-arrow" aria-hidden="true">→</span>`;
+    if (statusEl) { statusEl.style.display = "none"; statusEl.innerHTML = ""; }
+  }
+}
+
 function getLocation() {
   const card = document.getElementById("locationCard");
   const content = document.getElementById("locationCardContent");
   const statusEl = document.getElementById("locationStatus");
   if (!navigator.geolocation) { toast("Tu navegador no soporta geolocalización"); return; }
   if (!content || !statusEl) return;
-  content.innerHTML = `<span class="icon">⏳</span><span>Obteniendo ubicación...</span>`;
-  statusEl.style.display = "block"; statusEl.style.color = "var(--muted)"; statusEl.innerHTML = "Esperando permiso...";
+  if (card) card.classList.remove("captured");
+  content.innerHTML = `<span class="dlv-loc-ico" aria-hidden="true">${DLV_LOC_WAIT_SVG}</span><span class="dlv-loc-copy"><b>Obteniendo ubicación…</b><small>Esperando permiso</small></span>`;
+  statusEl.style.display = "block"; statusEl.style.color = "var(--muted)"; statusEl.textContent = "Esperando permiso...";
   navigator.geolocation.getCurrentPosition(
     (position) => {
       const lat = position.coords.latitude; const lng = position.coords.longitude;
       state.userLat = lat; state.userLng = lng;
       state.userLocationUrl = `https://www.google.com/maps?q=${lat},${lng}`;
       state.deliveryZone = computeDeliveryZone();
-      card.classList.add("captured"); card.classList.remove("invalid"); content.innerHTML = `<span class="icon">✅</span><span>Ubicación enviada</span>`;
-      statusEl.style.color = "var(--ok)";
-      if (state.deliveryZone) {
-        statusEl.innerHTML = `✅ A ${Number(state.deliveryZone.distance).toFixed(1)} km · tarifa ${esc(state.deliveryZone.name)} · <a href="${state.userLocationUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--ok); text-decoration:underline;">Ver mapa</a>`;
-      } else {
-        statusEl.innerHTML = `✅ <a href="${state.userLocationUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--ok); text-decoration:underline;">Ver en Google Maps</a>`;
-      }
+      if (card) card.classList.remove("invalid");
+      renderLocationCard();
       renderDeliveryInfo();
       updateOrderType();
       toast("Ubicación capturada");
     },
     (error) => {
-      state.userLat = null; state.userLng = null; state.deliveryZone = null; state.deliveryDistanceKm = null;
-      content.innerHTML = `<span class="icon">📍</span><span>Reintentar enviar ubicación</span>`;
-      statusEl.style.color = "var(--danger)";
+      state.userLat = null; state.userLng = null; state.userLocationUrl = null; state.deliveryZone = null; state.deliveryDistanceKm = null;
+      if (card) card.classList.remove("captured");
+      content.innerHTML = `<span class="dlv-loc-ico" aria-hidden="true">${DLV_LOC_PIN_SVG}</span><span class="dlv-loc-copy"><b>Reintentar enviar ubicación</b><small>Toca para intentarlo de nuevo</small></span>`;
+      statusEl.style.display = "block"; statusEl.style.color = "var(--danger)";
       let msg = "Error al obtener ubicación.";
       if (error.code === 1) msg = "Permiso denegado. Habilita la ubicación en tu navegador.";
       if (error.code === 2) msg = "Ubicación no disponible. Verifica tu GPS.";
       if (error.code === 3) msg = "Tiempo de espera agotado. Intenta de nuevo.";
-      statusEl.innerHTML = msg; toast(msg);
+      statusEl.textContent = msg; toast(msg);
       renderDeliveryInfo();
+      updateOrderType();
     },
     { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
   );
@@ -1682,7 +1939,7 @@ function renderPayments(){
     return;
   }
   sel.disabled = false;
-  sel.innerHTML = list.map(p => `<option value="${esc(p.id)}">${p.icon} ${esc(p.label)}</option>`).join("");
+  sel.innerHTML = list.map(p => `<option value="${esc(p.id)}">${esc(p.label)}</option>`).join("");
   if (current && list.some(p => p.id === current)) sel.value = current;
   sel.onchange = () => { updatePayDetails(); updateProofField(); };
   updatePayDetails(); updateProofField();
@@ -1692,9 +1949,9 @@ function updatePayDetails(){
   var box = $("#payDetails"); var sel = $("#paySelect");
   if (!box || !sel) return;
   var p = CONFIG.payments.find(x => x.id === sel.value);
-  if (!p || NO_DETAILS_TYPES.includes(p.type)) { box.classList.remove("show"); box.innerHTML = ""; return; }
+  if (!p || NO_DETAILS_TYPES.includes(p.type)) { box.classList.remove("show"); box.innerHTML = ""; box.style.display = "none"; return; }
   var details = p.details || {}; var keys = Object.keys(details).filter(k => details[k]);
-  if (!keys.length) { box.classList.remove("show"); box.innerHTML = ""; return; }
+  if (!keys.length) { box.classList.remove("show"); box.innerHTML = ""; box.style.display = "none"; return; }
   var isDelivery = $("input[name='otype']:checked") ? $("input[name='otype']:checked").value === 'delivery' : true;
   var sub = state.cart.reduce((a,i)=>a+i.unit*i.qty,0);
   var del = isDelivery ? getDeliveryFee() : 0;
@@ -1703,13 +1960,14 @@ function updatePayDetails(){
   let textoCompleto = `*Datos de Pago (${p.label}):*\n`;
   keys.forEach(k => { textoCompleto += `${DETAIL_LABELS[k] || k}: ${details[k]}\n`; });
   if (totalBsText) { textoCompleto += `\n*Monto a pagar:* ${totalBsText}`; }
+  window.__payText = textoCompleto;
   var btnCopiarTodo = "";
   if (p.type === 'pagomovil' || p.type === 'transferencia') {
-    btnCopiarTodo = `<button style="background:var(--brand); color:#fff; border:none; padding:12px; border-radius:10px; font-weight:700; width:100%; margin-bottom:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; font-family:inherit; font-size:14px;" onclick="copyToClipboard('${textoCompleto.replace(/\n/g, '\\n')}')"><span style="font-size:18px;">📋</span> Copiar datos ${totalBsText ? 'y monto en Bs' : ''}</button>`;
+    btnCopiarTodo = `<button type="button" class="dlv-pay-copy" onclick="copyToClipboard(window.__payText || '')" title="Copia los datos de pago y el monto en Bs">Copiar datos</button>`;
   }
-  var rows = keys.map(k => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;font-size:14px;border-bottom:1px dashed var(--line);"><span style="color:var(--muted);">${esc(DETAIL_LABELS[k] || k)}</span><span style="color:var(--ink);font-weight:700;text-align:right;word-break:break-all;">${esc(details[k])}</span></div>`).join("");
-  var montoHtml = totalBsText ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;font-size:15px;border-top:2px solid var(--brand); margin-top:8px;"><span style="color:var(--brand-d); font-weight:800;">Total a pagar:</span><span style="color:var(--brand-d);font-weight:900;font-size:18px;text-align:right;">${totalBsText}</span></div>` : '';
-  box.innerHTML = `<div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--brand-d);margin-bottom:10px;">📋 Datos para pagar</div>${btnCopiarTodo}<div style="background:var(--surface); border-radius:12px; padding:0 12px; box-shadow:var(--shadow-sm);">${rows}${montoHtml}</div>`;
+  var cells = keys.map(k => `<div class="dlv-pay-cell"><span>${esc(DETAIL_LABELS[k] || k)}:</span> <b>${esc(details[k])}</b></div>`).join("");
+  box.innerHTML = `<div class="dlv-pay-grid">${cells}</div>${btnCopiarTodo ? `<div class="dlv-pay-foot">${btnCopiarTodo}</div>` : ''}`;
+  box.classList.add("show");
   box.style.display = 'block';
 }
 
@@ -1723,7 +1981,7 @@ function updateProofField(){
   else {
     field.style.display = 'block';
     var lbl = field.querySelector('label');
-    if (lbl) lbl.textContent = isDelivery ? 'Por favor sube tu comprobante o captura de pago para proceder con el pedido' : 'Comprobante de pago (opcional)';
+    if (lbl) lbl.textContent = isDelivery ? 'Comprobante de pago' : 'Comprobante de pago (opcional)';
   }
 }
 
@@ -2124,22 +2382,72 @@ function addToCart(){
 
 function updateBadge(){ var n = state.cart.reduce((a,i)=>a+i.qty,0); var b = $("#navBadge"); if (b) { b.textContent = n; b.classList.toggle("hidden", n === 0); } }
 
+function summaryCardHTML(sub, del, showZone) {
+  var delLabel = 'Delivery';
+  if (showZone !== false && state.deliveryZone) delLabel += ' · ' + esc(state.deliveryZone.name);
+  return `<div class="dlv-summary">
+    <div class="dlv-summary-head">Resumen</div>
+    <div class="dlv-sum-row"><span>Subtotal</span><div class="dlv-sum-val">${money(sub)}</div></div>
+    <div class="dlv-sum-row"><span>${delLabel}</span><div class="dlv-sum-val">${money(del)}</div></div>
+    <div class="dlv-sum-divider"></div>
+    <div class="dlv-sum-row dlv-sum-total"><span>Total</span><div class="dlv-sum-val">${money(sub + del)}</div></div>
+  </div>`;
+}
+
+function openMenuAll() {
+  state.query = '';
+  var s = document.getElementById('searchInput'); if (s) s.value = '';
+  state.category = 'todos';
+  renderChips();
+  syncCarouselToCategory('todos');
+  go('menu');
+  setTimeout(function () {
+    var h = document.getElementById('dlvMenuTitle');
+    if (h) h.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+  }, 60);
+}
+
 function renderCart(){
   var list = $("#cartList"), totals = $("#cartTotals"), actions = $("#cartActions");
   if (!list || !totals || !actions) return;
+  var countPill = document.getElementById('cartCountPill');
+  var addMore = document.getElementById('cartAddMore');
   if (!state.cart.length) { 
-    list.innerHTML = getEmptyHTML("Tu carrito está vacío", "Agrega productos del menú para comenzar tu pedido.", "🛒", `<button class="btn btn-primary" style="margin-top:20px; width:auto; padding:12px 24px;" onclick="showAllCategories()">Ver Categorías</button>`);
+    if (countPill) countPill.classList.add('hidden');
+    if (addMore) addMore.classList.add('hidden');
+    list.innerHTML = `<div class="dlv-empty"><div class="dlv-empty-ico">🛒</div><h3>Tu carrito está vacío</h3><p>Agrega productos del menú para comenzar tu pedido.</p><button type="button" class="dlv-cta" onclick="openMenuAll()">Ver el menú</button></div>`;
     totals.innerHTML = ""; actions.innerHTML = ""; return; 
   }
-  list.innerHTML = state.cart.map((i, idx) => `
-    <div class="cart-item">
-      <div class="ci-emoji">${i.img ? `<img src="${esc(i.img)}" alt="${esc(i.name)}" style="object-fit:cover;">` : `<span style="font-size:28px;">${i.emoji || '🍔'}</span>`}</div>
-      <div class="ci-info"><h4>${esc(i.name)}</h4>${i.extras.length ? `<p class="extras">+ ${i.extras.map(e=>esc(e.name)).join(", ")}</p>` : ''}</div>
-      <div class="ci-right"><span class="ci-price">${money(i.unit * i.qty)}</span><div class="qty"><button onclick="changeQtyAt(${idx}, -1)">−</button><span>${i.qty}</span><button onclick="changeQtyAt(${idx}, 1)">+</button></div></div>
-    </div>`).join("");
+  var totalUnits = state.cart.reduce((a, i) => a + i.qty, 0);
+  if (countPill) {
+    countPill.textContent = totalUnits + (totalUnits === 1 ? ' producto' : ' productos');
+    countPill.classList.remove('hidden');
+  }
+  if (addMore) addMore.classList.remove('hidden');
+  list.innerHTML = state.cart.map((i, idx) => {
+    var extras = i.extras || [];
+    return `<article class="dlv-ci">
+      <div class="dlv-ci-img">${i.img ? `<img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy">` : `<span class="dlv-ci-emoji">${i.emoji || '🍔'}</span>`}</div>
+      <div class="dlv-ci-main">
+        <div class="dlv-ci-top">
+          <h3>${esc(i.name)}</h3>
+          <div class="dlv-ci-price">${money(i.unit * i.qty)}</div>
+        </div>
+        ${extras.length ? `<p class="dlv-ci-extras">+ ${extras.map(function (e) { return esc(e.name); }).join(', ')}</p>` : ''}
+        ${i.notes ? `<div><span class="dlv-ci-note">Nota: ${esc(i.notes)}</span></div>` : ''}
+        <div class="dlv-ci-foot">
+          <div class="dlv-stepper dlv-cart-stepper">
+            <button type="button" onclick="changeQtyAt(${idx}, -1)" aria-label="Quitar uno de ${esc(i.name)}">−</button>
+            <span>${i.qty}</span>
+            <button type="button" class="plus" onclick="changeQtyAt(${idx}, 1)" aria-label="Agregar uno de ${esc(i.name)}">+</button>
+          </div>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
   var sub = state.cart.reduce((a,i)=>a+i.unit*i.qty,0); var del = getDeliveryFee();
-  totals.innerHTML = `<div class="totals"><div class="trow"><span>Subtotal</span><b>${money(sub)}</b></div><div class="trow"><span>Delivery</span><b>${money(del)}</b></div><div class="trow total"><span>Total</span><span>${money(sub + del)}</span></div></div>`;
-  actions.innerHTML = `<button class="btn btn-primary" onclick="go('checkout')">Continuar con el pedido →</button>`;
+  totals.innerHTML = summaryCardHTML(sub, del, true);
+  actions.innerHTML = `<button type="button" class="dlv-cta" onclick="go('checkout')">Continuar con el pedido <span aria-hidden="true">→</span></button><p class="dlv-secure-note">Pago seguro · Confirmas por WhatsApp</p>`;
   applyScrollAnimations();
 }
 
@@ -2160,22 +2468,14 @@ function updateOrderType() {
   if($("#addressBlock")) $("#addressBlock").style.display = isDelivery ? "block" : "none";
   renderPayments();
   var sub = state.cart.reduce((a,i)=>a+i.unit*i.qty,0); var del = isDelivery ? getDeliveryFee() : 0;
-  if($("#checkoutSummary")) $("#checkoutSummary").innerHTML = `<div class="totals"><div class="trow"><span>Subtotal</span><b>${money(sub)}</b></div><div class="trow"><span>Delivery</span><b>${money(del)}</b></div><div class="trow total"><span>Total</span><span>${money(sub + del)}</span></div></div>`;
+  if($("#checkoutSummary")) $("#checkoutSummary").innerHTML = summaryCardHTML(sub, del, isDelivery);
   if ($("#paySelect").value) { updatePayDetails(); }
 }
 
 function renderCheckout(){
   renderDeliveryInfo();
   if (state.clientName && $("#f-name")) $("#f-name").value = state.clientName;
-  const card = document.getElementById("locationCard"); const content = document.getElementById("locationCardContent"); const statusEl = document.getElementById("locationStatus");
-  if (card && content && statusEl) {
-    if (state.userLocationUrl) {
-      card.classList.add("captured"); card.classList.remove("invalid"); content.innerHTML = `<span class="icon">✅</span><span>Ubicación enviada</span>`;
-      statusEl.style.display = "block"; statusEl.style.color = "var(--ok)"; statusEl.innerHTML = `✅ <a href="${state.userLocationUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--ok); text-decoration:underline;">Ver en Google Maps</a>`;
-    } else {
-      card.classList.remove("captured"); card.classList.remove("invalid"); content.innerHTML = `<span class="icon">📍</span><span>Enviar mi ubicación en tiempo real</span>`; statusEl.style.display = "none";
-    }
-  }
+  renderLocationCard();
   updateOrderType(); applyScrollAnimations();
 }
 
@@ -2231,7 +2531,7 @@ async function submitOrder() {
   if (!valid) { return; }
   if (state.cart.length === 0) { toast("El carrito está vacío"); return; }
 
-  var btn = document.getElementById("btnConfirm"); btn.disabled = true; btn.innerHTML = "Enviando...";
+  var btn = document.getElementById("btnConfirm"); btn.disabled = true; btn.textContent = "Enviando...";
   var sub = state.cart.reduce((a,i)=>a+i.unit*i.qty,0); var del = isDelivery ? getDeliveryFee() : 0; var total = sub + del; 
   var code = generateOrderCode();
   let proofUrl = null;
@@ -2239,20 +2539,20 @@ async function submitOrder() {
 
   if (state.proofFile && needsProof) {
     try {
-      btn.innerHTML = "Subiendo comprobante...";
+      btn.textContent = "Subiendo comprobante...";
       const fileExt = state.proofFile.name.split('.').pop() || 'jpg';
       const fileName = `${code}-${Date.now()}.${fileExt}`;
       const { error: upErr } = await supabaseClient.storage.from('comprobantes').upload(fileName, state.proofFile, { contentType: state.proofFile.type, upsert: false });
       if (upErr) throw upErr;
       // Guardamos la ruta, no una URL pública: el bucket es privado y el admin firma al abrir.
       proofUrl = fileName;
-      btn.innerHTML = "Enviando...";
+      btn.textContent = "Enviando...";
     } catch(e) {
       console.warn("No se pudo subir comprobante:", e);
       if (isDelivery) {
         toast("No se pudo subir el comprobante. Intenta de nuevo.");
         btn.disabled = false;
-        btn.innerHTML = '<span style="font-size:20px">📲</span> Confirmar por WhatsApp';
+        btn.textContent = 'Confirmar por WhatsApp';
         return;
       }
       toast("⚠️ No se pudo subir el comprobante, pero el pedido se enviará.");
@@ -2276,7 +2576,7 @@ async function submitOrder() {
     console.error("Error de Supabase:", insertError);
     alert("No pudimos guardar el pedido. Revisa tu conexión e inténtalo de nuevo.");
     btn.disabled = false;
-    btn.innerHTML = '<span style="font-size:20px">📲</span> Confirmar por WhatsApp';
+    btn.textContent = 'Confirmar por WhatsApp';
     return;
   }
 
@@ -2301,52 +2601,102 @@ async function submitOrder() {
   toast("Pedido enviado con éxito");
 
   btn.disabled = false;
-  btn.innerHTML = '<span style="font-size:20px">📲</span> Confirmar por WhatsApp';
+  btn.textContent = 'Confirmar por WhatsApp';
   go('tracking');
+}
+
+var DLV_CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+var DLV_STAR_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.2l-5.7 3 1.2-6.3L2.8 9.5l6.4-.8L12 2.8z"/></svg>';
+
+function paymentMethodLabel(raw) {
+  var s = String(raw == null ? '' : raw).trim();
+  if (!s) return '';
+  var p = (CONFIG.payments || []).find(function (x) { return x && x.label && s.toLowerCase().indexOf(String(x.label).toLowerCase()) !== -1; });
+  if (p) return p.label;
+  return s.replace(/[^\wÁÉÍÓÚÜÑáéíóúüñ\s.()\/-]/g, '').trim();
 }
 
 async function renderTracking() {
   var trackDiv = $("#trackDynamic"); var code = localStorage.getItem('ff_current_order_code');
+  var actionEl = document.getElementById('trackAction');
   if (!trackDiv) return;
   if (window.clientOrderChannel) { supabaseClient.removeChannel(window.clientOrderChannel); window.clientOrderChannel = null; }
   if (window.trackingInterval) { clearInterval(window.trackingInterval); window.trackingInterval = null; }
   window.fetchCurrentTracking = null;
-  if (!code) { trackDiv.innerHTML = getEmptyHTML("Sin pedidos recientes", "Cuando hagas un pedido podrás seguirlo aquí. Si ya pediste, busca tu código más abajo.", "🛵"); return; }
+  if (actionEl) actionEl.innerHTML = '';
+  var emptyOrderHtml = `<div class="dlv-empty"><div class="dlv-empty-ico">🛵</div><h3>Sin pedidos recientes</h3><p>Cuando hagas un pedido podrás seguirlo aquí. Si ya pediste, busca tu código más abajo.</p></div>`;
+  if (!code) { trackDiv.innerHTML = emptyOrderHtml; return; }
   
-  trackDiv.innerHTML = `<div style="padding:0 20px;"><div class="skeleton skeleton-card" style="height:250px;"></div></div>`;
+  trackDiv.innerHTML = `<div class="dlv-track-card"><div class="skeleton skeleton-card" style="height:210px;border-radius:20px;margin:0;"></div></div>`;
   
   let lastStatus = null;
+  let lastSig = null;
   function updateTrackingUI(order) {
-    var stages = CONFIG.stages[order.type]; var currentStageIndex = stages.findIndex(s => s.key === order.status); if (currentStageIndex === -1) currentStageIndex = 0;
-    var currentStage = stages[currentStageIndex]; var progress = (currentStageIndex / (stages.length - 1)) * 100;
-    
+    var stages = CONFIG.stages[order.type] || CONFIG.stages.delivery;
+    var currentStageIndex = stages.findIndex(s => s.key === order.status);
+    if (currentStageIndex === -1) currentStageIndex = 0;
+    var currentStage = stages[currentStageIndex];
+    var progress = stages.length > 1 ? (currentStageIndex / (stages.length - 1)) * 100 : 0;
+    var isDelivered = order.status === 'entregado';
+    var payLabel = paymentMethodLabel(order.payment_method);
+    var stepsHtml = stages.map(function (s, i) {
+      var done = i < currentStageIndex || isDelivered;
+      var active = i === currentStageIndex && !isDelivered;
+      return `<div class="dlv-step${done ? ' done' : ''}${active ? ' active' : ''}">
+        <div class="dlv-step-rail"><span class="dlv-step-dot">${done ? DLV_CHECK_SVG : ''}</span></div>
+        <div class="dlv-step-copy"><h5>${esc(s.label)}</h5><p>${esc(s.desc || '')}</p></div>
+      </div>`;
+    }).join("");
+
+    trackDiv.innerHTML = `<div class="dlv-track-card">
+      <div class="dlv-track-kicker">Pedido</div>
+      <div class="dlv-track-code">${esc(order.code)}</div>
+      <span class="dlv-track-status${isDelivered ? ' done' : ''}">${esc(currentStage.label)}</span>
+      <div class="dlv-track-bar${isDelivered ? ' done' : ''}"><i style="width:${progress}%"></i></div>
+      <div class="dlv-track-meta">
+        <div><span>Total del pedido</span><b>${esc(CONFIG.currency)}${Number(order.total || 0).toFixed(2)}</b></div>
+        <div><span>Método de pago</span><b>${esc(payLabel || 'No indicado')}</b></div>
+      </div>
+    </div>
+    <div class="dlv-track-card">
+      <div class="dlv-track-head"><h3>Seguimiento</h3><span class="dlv-live">${isDelivered ? 'Finalizado' : 'En vivo'}</span></div>
+      <div class="dlv-steps">${stepsHtml}</div>
+    </div>`;
+
+    if (!actionEl) return;
     let rateBtnHtml = ""; 
     const isRated = localStorage.getItem('rated_' + order.code);
-    if (order.status === 'entregado') {
+    if (isDelivered) {
       if (!order.client_confirmed) {
-        rateBtnHtml = `<button class="btn btn-primary" data-code="${esc(order.code)}" onclick="confirmOrderReceived(this.dataset.code, this)" style="margin-top:20px; background:linear-gradient(135deg, #10B981, #059669); box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4); color: #fff;">✅ Confirmar Recepción</button>`;
+        rateBtnHtml = `<button type="button" class="dlv-cta dlv-cta-green" data-code="${esc(order.code)}" onclick="confirmOrderReceived(this.dataset.code, this)">${DLV_CHECK_SVG} Confirmar recepción</button>`;
       } else if (!order.rating && !isRated) {
-        rateBtnHtml = `<button class="btn btn-primary" data-code="${esc(order.code)}" onclick="openRatingModal(this.dataset.code)" style="margin-top:20px; background:linear-gradient(135deg, #FFC107, #FF9800); box-shadow: 0 6px 20px rgba(255, 193, 7, 0.4); color: #fff;">⭐ Calificar mi pedido</button>`;
+        rateBtnHtml = `<button type="button" class="dlv-cta" data-code="${esc(order.code)}" onclick="openRatingModal(this.dataset.code)">${DLV_STAR_SVG} Calificar mi pedido</button>`;
       }
     }
-
-    trackDiv.innerHTML = `<div style="padding:0 20px;"><div style="background:var(--surface); border-radius:24px; padding:24px; box-shadow:var(--shadow-sm); position:relative; overflow:hidden; margin-bottom:24px;"><div style="position:absolute;width:220px;height:220px;border-radius:50%;right:-80px;top:-80px;background:radial-gradient(circle, var(--brand-soft), transparent 70%);"></div><div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--brand);font-weight:800;position:relative;z-index:1;">Pedido</div><div style="font-size:48px;font-weight:900;letter-spacing:-2px;margin:4px 0 12px;position:relative;z-index:1;color:var(--ink);">${esc(order.code)}</div><div style="display:inline-flex;align-items:center;gap:8px;background:var(--bg);padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;position:relative;z-index:1;"><span style="width:8px;height:8px;border-radius:50%;background:var(--brand);animation:pulse 1.6s infinite;"></span>${currentStage.label}</div><div style="height:8px;border-radius:99px;background:var(--bg);margin-top:20px;overflow:hidden;position:relative;z-index:1;"><i style="display:block;height:100%;border-radius:99px;background:var(--brand);width:${progress}%;transition:width .8s cubic-bezier(.2,.9,.3,1);"></i></div><div style="margin-top:24px;position:relative;z-index:1;">${stages.map((s, i) => `<div style="display:flex;gap:16px;padding:12px 0;opacity:${i < currentStageIndex ? '1' : i === currentStageIndex ? '1' : '0.4'};transition:.4s;"><div style="width:32px;height:32px;border-radius:50%;background:${i < currentStageIndex ? 'var(--ok)' : i === currentStageIndex ? 'var(--brand)' : 'var(--bg)'};display:grid;place-items:center;font-size:16px;flex:none;color:${i <= currentStageIndex ? '#fff' : 'var(--muted)'};box-shadow:${i === currentStageIndex ? '0 0 0 4px var(--brand-soft)' : 'none'};transition:.3s;">${s.icon}</div><div><h5 style="margin:0;font-size:15px;font-weight:700;color:var(--ink);">${s.label}</h5><p style="margin:4px 0 0;font-size:12px;color:var(--muted);">${s.desc}</p></div></div>`).join("")}</div>${rateBtnHtml}</div></div>`;
+    actionEl.innerHTML = rateBtnHtml;
   }
   
   async function fetchOrderAndUpdate() {
     const { data: orderArr, error } = await supabaseClient.rpc('get_order_by_code', { order_code: code });
     const order = orderArr && orderArr[0];
-    if (error) { trackDiv.innerHTML = getErrorHTML("No pudimos consultar tu pedido. Revisa tu conexión e inténtalo de nuevo.", "renderTracking"); return false; }
+    if (error) { if (actionEl) actionEl.innerHTML = ''; trackDiv.innerHTML = getErrorHTML("No pudimos consultar tu pedido. Revisa tu conexión e inténtalo de nuevo.", "renderTracking"); return false; }
     if (!order) {
       // El código guardado ya no corresponde a un pedido existente: limpiarlo y mostrar un estado vacío, no un error.
       localStorage.removeItem('ff_current_order_code');
       if (window.trackingInterval) { clearInterval(window.trackingInterval); window.trackingInterval = null; }
       if (window.clientOrderChannel) { supabaseClient.removeChannel(window.clientOrderChannel); window.clientOrderChannel = null; }
       window.fetchCurrentTracking = null;
-      trackDiv.innerHTML = getEmptyHTML("Sin pedidos recientes", "Cuando hagas un pedido podrás seguirlo aquí. Si ya pediste, busca tu código más abajo.", "🛵");
+      if (actionEl) actionEl.innerHTML = '';
+      trackDiv.innerHTML = emptyOrderHtml;
       return false;
     }
-    if (lastStatus !== order.status) { updateTrackingUI(order); if (lastStatus !== null) { toast("🔄 El estado de tu pedido ha cambiado"); playStatusBell(); } lastStatus = order.status; }
+    var sig = [order.status, order.client_confirmed ? '1' : '0', order.rating || '0', order.total, order.payment_method || ''].join('|');
+    if (lastSig !== sig) {
+      var statusChanged = lastStatus !== null && lastStatus !== order.status;
+      updateTrackingUI(order);
+      if (statusChanged) { toast("🔄 El estado de tu pedido ha cambiado"); playStatusBell(); }
+      lastSig = sig; lastStatus = order.status;
+    }
     return true;
   }
   const ok = await fetchOrderAndUpdate(); if (!ok) return;
@@ -2367,7 +2717,7 @@ async function confirmOrderReceived(code, btn) {
   if (error) {
     toast("Error al confirmar. Intenta de nuevo.");
     btn.disabled = false;
-    btn.innerHTML = "✅ Confirmar Recepción";
+    btn.textContent = "Confirmar recepción";
     return;
   }
 
@@ -2393,35 +2743,35 @@ let currentRating = 0; let currentOrderCodeToRate = null;
 function openRatingModal(orderCode) {
   currentOrderCodeToRate = orderCode; currentRating = 0;
   document.getElementById('ratingBoxContent').innerHTML = `
-    <div style="font-size: 48px; margin-bottom: 16px; display: inline-block;">🌟</div>
-    <h3 style="margin: 0 0 8px; font-size: 24px; font-weight: 900; color: var(--ink);">¡Buen provecho!</h3>
-    <p style="margin: 0 0 24px; font-size: 14px; color: var(--muted); line-height: 1.5;">¿Cómo estuvo tu pedido? Tu opinión nos ayuda a mejorar.</p>
-    <div class="stars-container" id="starsContainer" style="display:flex; justify-content:center; gap:12px; margin-bottom:24px;">
-      <span class="star" onclick="setRating(1)" onmouseover="hoverRating(1)" style="font-size:42px; color:var(--line); cursor:pointer; transition:0.2s;">★</span>
-      <span class="star" onclick="setRating(2)" onmouseover="hoverRating(2)" style="font-size:42px; color:var(--line); cursor:pointer; transition:0.2s;">★</span>
-      <span class="star" onclick="setRating(3)" onmouseover="hoverRating(3)" style="font-size:42px; color:var(--line); cursor:pointer; transition:0.2s;">★</span>
-      <span class="star" onclick="setRating(4)" onmouseover="hoverRating(4)" style="font-size:42px; color:var(--line); cursor:pointer; transition:0.2s;">★</span>
-      <span class="star" onclick="setRating(5)" onmouseover="hoverRating(5)" style="font-size:42px; color:var(--line); cursor:pointer; transition:0.2s;">★</span>
+    <div class="dlv-rate-top">
+      <div class="dlv-rate-badge" aria-hidden="true">★</div>
+      <div>
+        <h3>¡Buen provecho!</h3>
+        <p>¿Cómo estuvo tu pedido? Tu opinión nos ayuda a mejorar.</p>
+      </div>
     </div>
-    <textarea id="ratingComment" rows="3" maxlength="400" placeholder="Déjanos un comentario (opcional)..." aria-label="Comentario de la calificación" style="width:100%; padding:16px; border-radius:16px; border:none; background:var(--surface-2); font-family:inherit; font-size:15px; color:var(--ink); resize:none; margin-bottom:20px; outline:none;"></textarea>
-    <button class="btn-rate-submit" onclick="submitRating()" style="width:100%; padding:18px; border-radius:16px; border:none; background:var(--brand); color:#fff; font-size:16px; font-weight:800; cursor:pointer;">Enviar calificación</button>
-    <button class="btn-rate-close" onclick="closeRatingModal()" style="width:100%; padding:16px; margin-top:8px; border-radius:16px; border:none; background:transparent; color:var(--muted); font-size:15px; font-weight:700; cursor:pointer;">Ahora no</button>`;
+    <div class="stars-container" id="starsContainer" role="radiogroup" aria-label="Calificación del pedido">
+      ${[1, 2, 3, 4, 5].map(function (n) { return `<button type="button" class="star" onclick="setRating(${n})" onmouseover="hoverRating(${n})" onfocus="hoverRating(${n})" role="radio" aria-checked="false" aria-label="${n} ${n === 1 ? 'estrella' : 'estrellas'}">★</button>`; }).join("")}
+    </div>
+    <textarea id="ratingComment" rows="3" maxlength="400" placeholder="Déjanos un comentario (opcional)..." aria-label="Comentario de la calificación"></textarea>
+    <button type="button" class="btn-rate-submit" onclick="submitRating()">Enviar calificación</button>
+    <button type="button" class="btn-rate-close" onclick="closeRatingModal()">Ahora no</button>`;
   updateStarsUI(0); document.getElementById('ratingModal').classList.add('show');
 }
 function closeRatingModal() { document.getElementById('ratingModal').classList.remove('show'); currentOrderCodeToRate = null; go('menu'); }
 function hoverRating(val) { updateStarsUI(val); }
-function setRating(val) { currentRating = val; updateStarsUI(val); const star = document.querySelectorAll('.star')[val - 1]; if(star) { star.style.transform='scale(1.3)'; setTimeout(() => star.style.transform='scale(1)', 200); } }
-function updateStarsUI(val) { document.querySelectorAll('.star').forEach((star, index) => { if (index < val) { star.style.color = '#F59E0B'; star.style.textShadow = '0 0 16px rgba(245,158,11,0.5)'; } else { star.style.color = 'var(--line)'; star.style.textShadow = 'none'; } }); }
+function setRating(val) { currentRating = val; updateStarsUI(val); const star = document.querySelectorAll('#ratingModal .star')[val - 1]; if(star) { star.style.transform='scale(1.22)'; setTimeout(() => star.style.transform='scale(1)', 180); } }
+function updateStarsUI(val) { document.querySelectorAll('#ratingModal .star').forEach((star, index) => { const on = index < val; star.classList.toggle('on', on); star.setAttribute('aria-checked', on ? 'true' : 'false'); }); }
 
 async function submitRating() {
-  if (currentRating === 0) { toast("Por favor, selecciona al menos 1 estrella ⭐"); return; }
+  if (currentRating === 0) { toast("Por favor, selecciona al menos 1 estrella"); return; }
   const comment = document.getElementById('ratingComment').value.trim(); const btn = document.querySelector('.btn-rate-submit'); btn.disabled = true; btn.textContent = "Enviando...";
   try {
     const { error } = await supabaseClient.rpc('rate_order', { order_code: currentOrderCodeToRate, order_rating: currentRating, order_review: comment });
     if (error) throw error;
     localStorage.setItem('rated_' + currentOrderCodeToRate, 'true'); localStorage.removeItem('ff_current_order_code'); 
     loadProductRatings();
-    document.getElementById('ratingBoxContent').innerHTML = `<div style="padding: 30px 10px; animation: bounceIn 0.5s ease;"><div style="font-size: 64px; margin-bottom: 12px;">🎉</div><h3 style="color: var(--ok); margin-bottom: 8px; font-size:24px; font-weight:900;">¡Gracias por tu opinión!</h3><p style="color: var(--muted); font-size: 14px;">Tu calificación ha sido enviada con éxito.</p></div>`;
+    document.getElementById('ratingBoxContent').innerHTML = `<div class="dlv-rate-success"><div class="dlv-rate-success-ico">${DLV_CHECK_SVG}</div><h3>¡Gracias por tu opinión!</h3><p>Tu calificación ha sido enviada con éxito.</p></div>`;
     setTimeout(() => { closeRatingModal(); toast("⭐ Calificación guardada. ¡Gracias!"); }, 2000);
   } catch (err) { console.error(err); toast("Error al guardar la calificación. Intenta de nuevo."); btn.disabled = false; btn.textContent = "Enviar calificación"; }
 }
@@ -2434,7 +2784,8 @@ function go(view, subview = null){
   const searchWrap = document.getElementById("searchWrap"); if (searchWrap) searchWrap.style.display = view === "menu" ? "" : "none"; 
   const chipsEl = document.getElementById("chips"); if (chipsEl) chipsEl.style.display = view === "menu" ? "" : "none";
   $$(".nav-btn").forEach(b => b.classList.remove("active"));
-  const activeBtn = document.querySelector(`.nav-btn[data-view="${view === 'guided' ? 'guided' : view}"]`);
+  const navView = view === 'checkout' ? 'cart' : (view === 'guided' ? 'guided' : view);
+  const activeBtn = document.querySelector(`.nav-btn[data-view="${navView}"]`);
   if (activeBtn) activeBtn.classList.add('active');
   if (view !== "tracking") {
     if (window.trackingInterval) { clearInterval(window.trackingInterval); window.trackingInterval = null; }
