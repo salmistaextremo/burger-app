@@ -10,14 +10,18 @@ Tres aplicaciones web sobre un mismo backend Supabase:
 
 Es una PWA instalable, sin build ni framework: HTML + CSS + JS y Supabase.
 
+> **Instalación desde cero:** sigue la guía paso a paso en **`SETUP.md`** (Supabase, admin, VAPID, Vercel, push y verificación).
+
 ## Puesta en marcha
 
 1. **Configura Supabase.** Crea un proyecto y copia `app-config.example.js` como `app-config.js`; rellena `supabaseUrl` y `supabaseAnonKey` (Settings → API).
-2. **Importa la base de datos.** El proyecto necesita las tablas `config`, `categories`, `products`, `orders`, `drivers`, los buckets `productos` y `comprobantes`, y las funciones RPC (`verify_driver`, `get_driver_orders`, `mark_order_delivered`, `get_order_by_code`, `confirm_order_received`, `rate_order`). Importa el `supabase/schema.sql` que acompaña a tu licencia (o el respaldo de la base original).
-3. **Entra al admin** (`/admin.html`) con el usuario creado en Supabase Auth. La tarjeta **"Configura tu restaurante"** te guía: WhatsApp, marca, pagos, categorías y productos.
-4. **Personaliza la marca** en *Negocio → Diseño y Colores*: color principal, color de fondo, logo y paletas rápidas. Se aplica al cliente y al repartidor al recargar.
-5. **Despliega en Vercel**: importa el repo, framework "Other", sin build. Las cabeceras de seguridad y la CSP ya están en `vercel.json`.
-6. **Instala la PWA** desde el navegador (el service worker se registra solo).
+2. **Importa la base de datos.** Ejecuta `supabase/schema.sql` en el SQL Editor. Incluye todas las tablas, RLS, RPCs, triggers, buckets y la publicación Realtime de DLV Food. Para una instalación nueva no ejecutes las migraciones 03–13 por separado: `schema.sql` ya las incorpora.
+3. **Crea el admin y regístralo.** En Authentication → Users crea el usuario; luego ejecuta `insert into public.dlv_admins(user_id) select id from auth.users where email = 'tu-correo';`. Desactiva el registro público. El admin usa la allowlist `dlv_admins`, no el rol `authenticated` a secas.
+4. **Entra al admin** (`/admin.html`) con ese usuario. La tarjeta **"Configura tu restaurante"** te guía: WhatsApp, marca, pagos, categorías y productos.
+5. **Personaliza la marca** en *Negocio → Diseño y Colores*: color principal, color de fondo, logo y paletas rápidas. Se aplica al cliente y al repartidor al recargar.
+6. **Despliega en Vercel**: importa el repo, framework "Other", sin build. Las cabeceras de seguridad y la CSP ya están en `vercel.json`.
+7. **Configura el push** (VAPID, variables de Vercel y trigger pg_net): ver `SETUP.md`.
+8. **Instala la PWA** desde el navegador (el service worker se registra solo).
 
 ## Qué se configura sin tocar código
 
@@ -38,6 +42,7 @@ Es una PWA instalable, sin build ni framework: HTML + CSS + JS y Supabase.
 ## Estructura
 
 ```
+SETUP.md                  Guía de instalación completa (Supabase, VAPID, Vercel)
 index.html                App cliente
 admin.html                Panel administrador
 repartidor.html           App repartidor
@@ -46,13 +51,16 @@ app-config.example.js     Plantilla de configuración
 sw.js                     Service worker (offline + notificaciones)
 vendor/supabase-js.js     Librería Supabase local (sin depender de CDN)
 manifest*.json            Manifests PWA (cliente, admin, repartidor)
+supabase/schema.sql       Esquema completo para una instalación nueva
 vercel.json               CSP y cabeceras de seguridad
 icon-*.png, favicon.ico   Iconos
 ```
 
 ## Seguridad P0 — administrador aislado
 
-El proyecto Supabase puede compartirse con otras apps. DLV Food no usa el rol `authenticated` a secas: usa una allowlist de administradores.
+En una **instalación nueva** usa `supabase/schema.sql`: ya incluye `dlv_admins`, `is_dlv_admin()`, políticas, hardening y Realtime. No ejecutes además los archivos de esta sección.
+
+Esta sección es para el proyecto DLV existente o un proyecto compartido. El proyecto Supabase puede compartirse con otras apps. DLV Food no usa el rol `authenticated` a secas: usa una allowlist de administradores.
 
 1. Ejecuta `supabase/hardening-01.sql` (corregido: mantiene el `INSERT` de `orders` para `anon`) y `supabase/hardening-02.sql`.
 2. Ejecuta `supabase/12-p0-aislamiento-admin.sql`: crea `public.dlv_admins` y `private.is_dlv_admin()`, y cambia las políticas de DLV (pedidos, repartidores, configuración, push y comprobantes) para usar esa allowlist.
