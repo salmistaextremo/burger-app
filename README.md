@@ -15,7 +15,7 @@ Es una PWA instalable, sin build ni framework: HTML + CSS + JS y Supabase.
 ## Puesta en marcha
 
 1. **Configura Supabase.** Crea un proyecto y copia `app-config.example.js` como `app-config.js`; rellena `supabaseUrl` y `supabaseAnonKey` (Settings → API).
-2. **Importa la base de datos.** Ejecuta `supabase/schema.sql` en el SQL Editor. Incluye todas las tablas, RLS, RPCs, triggers, buckets y la publicación Realtime de DLV Food. Para una instalación nueva no ejecutes las migraciones 03–13 por separado: `schema.sql` ya las incorpora.
+2. **Importa la base de datos.** Ejecuta `supabase/schema.sql` en el SQL Editor. Incluye todas las tablas, RLS, RPCs, triggers, buckets y la publicación Realtime de DLV Food. Para una instalación nueva no ejecutes las migraciones 03–15 por separado: `schema.sql` ya las incorpora (la 15 crea `get_product_ratings`).
 3. **Crea el admin y regístralo.** En Authentication → Users crea el usuario; luego ejecuta `insert into public.dlv_admins(user_id) select id from auth.users where email = 'tu-correo';`. Desactiva el registro público. El admin usa la allowlist `dlv_admins`, no el rol `authenticated` a secas.
 4. **Entra al admin** (`/admin.html`) con ese usuario. La tarjeta **"Configura tu restaurante"** te guía: WhatsApp, marca, pagos, categorías y productos.
 5. **Personaliza la marca** en *Negocio → Diseño y Colores*: color principal, color de fondo, logo y paletas rápidas. Se aplica al cliente y al repartidor al recargar.
@@ -30,6 +30,7 @@ Es una PWA instalable, sin build ni framework: HTML + CSS + JS y Supabase.
 - Días y horarios de atención, tasa de cambio manual.
 - Métodos de pago y sus datos (Pago Móvil, transferencia, Zelle, efectivo, tarjeta).
 - Categorías, productos, extras, disponibilidad y repartidores.
+- **Menú del cliente**: carrusel automático con una foto por categoría (tomada de los platos) y estrellas por plato, calculadas con las calificaciones de los pedidos que incluyen ese producto. En una instalación con pedidos existentes, aplica `supabase/15-product-ratings.sql`.
 - **Delivery por distancia**: tarifa Urbana hasta 4 km y Extra Urbana más lejos, calculada con el GPS del cliente. La ubicación de la tienda se configura en el admin.
 - Reglas de pago: retiro acepta todos los métodos; delivery solo métodos anticipados (no efectivo/tarjeta) y exige comprobante.
 
