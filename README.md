@@ -44,6 +44,7 @@ repartidor.html           App repartidor
 app-config.js             Credenciales de Supabase (editar por instalación)
 app-config.example.js     Plantilla de configuración
 sw.js                     Service worker (offline + notificaciones)
+vendor/supabase-js.js     Librería Supabase local (sin depender de CDN)
 manifest*.json            Manifests PWA (cliente, admin, repartidor)
 vercel.json               CSP y cabeceras de seguridad
 icon-*.png, favicon.ico   Iconos
@@ -73,6 +74,7 @@ La migración 12 incluye el UID del admin actual de DLV Food; para otra instalac
 
 - La `anon key` de Supabase es pública por diseño. **La seguridad depende de las políticas RLS**: no pongas la tabla `drivers` ni `orders` en lectura abierta.
 - El service worker no cachea datos de Supabase (solo el shell y estáticos), así que los pedidos siempre se leen en vivo.
+- La librería `@supabase/supabase-js` se sirve localmente desde `vendor/supabase-js.js` (v2.121.0), no desde jsDelivr, para evitar bloqueos del CDN. Para actualizarla, reinstala el paquete y copia `node_modules/@supabase/supabase-js/dist/umd/supabase.js`.
 - El `theme_color` del manifest es estático (se usa al instalar); el color de la barra del navegador sí cambia en runtime con el color configurado.
 - Seguridad: aplica `supabase/03-driver-auth.sql` para migrar las contraseñas de repartidores a bcrypt con sesiones por token. Las RPC de consulta de pedidos siguen validando solo por código; revisa el checklist de seguridad antes de vender la plantilla.
 - Antes de publicar en producción, ejecuta `supabase/diagnostico-seguridad.sql` (solo lectura) y activa RLS según el resultado. El diagnóstico lista RLS, políticas, permisos de `anon` y el estado de la tabla `drivers`.

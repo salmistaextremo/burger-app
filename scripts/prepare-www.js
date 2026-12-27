@@ -33,7 +33,7 @@ for (const name of files) {
   fs.copyFileSync(src, path.join(out, name));
 }
 
-for (const dir of ['assets', 'img', 'images']) {
+for (const dir of ['assets', 'img', 'images', 'vendor']) {
   const src = path.join(root, dir);
   if (fs.existsSync(src)) {
     fs.cpSync(src, path.join(out, dir), { recursive: true });

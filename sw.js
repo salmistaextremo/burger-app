@@ -1,9 +1,9 @@
 // sw.js — Service Worker de la PWA
 // Estrategia: shell precacheado + network-first en navegación y scripts + cache-first en imágenes.
 // Los datos de Supabase y los recursos de terceros NUNCA se interceptan: los maneja el navegador.
-// (Interceptar el CDN desde el worker hacía que la CSP del propio sw.js bloqueara el fetch.)
+// La librería de Supabase es local (/vendor) para no depender de CDNs externos.
 
-const VERSION = 'dlv-v4';
+const VERSION = 'dlv-v5';
 const SHELL_CACHE = 'shell-' + VERSION;
 const RUNTIME_CACHE = 'runtime-' + VERSION;
 const OFFLINE_URL = '/index.html';
@@ -17,6 +17,7 @@ const SHELL = [
   '/manifest-cliente.json',
   '/manifest-repartidor.json',
   '/app-config.js',
+  '/vendor/supabase-js.js',
   '/icon-192.png',
   '/icon-512.png',
   '/icon-maskable-512.png',

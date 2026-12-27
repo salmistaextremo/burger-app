@@ -543,7 +543,7 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
     throw new Error('Falta app-config.js');
   }
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/vendor/supabase-js.js"></script>
 <script>
   (function () {
     var cfg = window.APP_CONFIG || {};
@@ -553,7 +553,7 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
       ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY)
       : null;
     if (!window.supabaseClient) {
-      document.body.innerHTML = "<div style='font-family:system-ui,sans-serif;padding:40px;text-align:center;color:#111827'><h2>No se pudo iniciar la app</h2><p style='color:#6B7280'>Revisa <code>app-config.js</code> y que el navegador no bloquee <code>cdn.jsdelivr.net</code>.</p></div>";
+      document.body.innerHTML = "<div style='font-family:system-ui,sans-serif;padding:40px;text-align:center;color:#111827'><h2>No se pudo iniciar la app</h2><p style='color:#6B7280'>Revisa <code>app-config.js</code> y tu conexión a internet.</p></div>";
     }
   })();
 
