@@ -16,7 +16,8 @@
 begin;
 
 -- 1) search_path fijo en funciones SECURITY DEFINER
-alter function public.verify_driver(text, text) set search_path = public, pg_temp;
+-- verify_driver usa crypt()/gen_salt() de pgcrypto (esquema extensions).
+alter function public.verify_driver(text, text) set search_path = public, extensions, pg_temp;
 alter function public.get_driver_orders(text, text) set search_path = public, pg_temp;
 alter function public.mark_order_delivered(text, text, uuid) set search_path = public, pg_temp;
 alter function public.get_order_by_code(text) set search_path = public, pg_temp;
