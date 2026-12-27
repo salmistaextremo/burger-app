@@ -42,7 +42,8 @@ begin
         'Content-Type', 'application/json',
         'x-webhook-secret', v_secret
       ),
-      timeout_milliseconds := 5000
+      -- 10 s para tolerar el arranque en frío de Vercel
+      timeout_milliseconds := 10000
     );
   exception when others then
     raise warning 'No se pudo encolar la notificación push: %', sqlerrm;
