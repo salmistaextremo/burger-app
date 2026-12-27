@@ -2,7 +2,7 @@
 
 Esta guía deja una instalación nueva funcionando: **un proyecto Supabase por restaurante** y un proyecto Vercel. El esquema `supabase/schema.sql` es autónomo: contiene solo las tablas, RLS, RPCs, triggers, buckets y Realtime de DLV Food.
 
-> Si ya tienes un proyecto DLV Food en producción, **no ejecutes `schema.sql` encima**: usa las migraciones `03` a `13` y `hardening-01/02`. `schema.sql` es para una instalación limpia.
+> Si ya tienes un proyecto DLV Food en producción, **no ejecutes `schema.sql` encima**: usa las migraciones `03` a `15` y `hardening-01/02`. `schema.sql` es para una instalación limpia.
 
 ## 1. Crear Supabase
 

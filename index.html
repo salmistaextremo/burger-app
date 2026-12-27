@@ -329,35 +329,56 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 }
 
 .dlv-home{padding:4px 20px 28px}
-.dlv-hero{
-  position:relative;display:flex;align-items:center;min-height:196px;padding:20px 18px;
-  border-radius:32px;overflow:hidden;color:#fff;
+/* Carrusel de categorías */
+.dlv-catcar{position:relative}
+.dlv-catcar-track{
+  display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;border-radius:32px;overscroll-behavior-x:contain;
+}
+.dlv-catcar-track::-webkit-scrollbar{display:none}
+.dlv-catcar-slide{
+  position:relative;flex:0 0 100%;min-height:200px;scroll-snap-align:start;scroll-snap-stop:always;
+  display:flex;align-items:stretch;gap:12px;padding:14px;border:none;border-radius:32px;overflow:hidden;
+  text-align:left;color:#fff;cursor:pointer;font-family:inherit;
   background:linear-gradient(135deg,#FF5A1F 0%,#FF8C3F 100%);
   box-shadow:0 16px 36px rgba(255,90,31,.22);
 }
-.dlv-hero::after{
+.dlv-catcar-slide::after{
   content:'';position:absolute;width:190px;height:190px;right:-55px;top:-75px;
-  border-radius:50%;background:rgba(255,255,255,.12);
+  border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none;
 }
-.dlv-hero-copy{position:relative;z-index:2;max-width:64%}
-.dlv-hero-pill{
-  display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;
-  background:#fff;color:var(--brand);font-size:9.5px;font-weight:800;letter-spacing:.7px;
+.dlv-catcar-slide:active{transform:scale(.988)}
+.dlv-catcar-copy{
+  position:relative;z-index:2;flex:1;min-width:0;display:flex;flex-direction:column;
+  justify-content:center;align-items:flex-start;gap:8px;padding:4px 0 4px 4px;
 }
-.dlv-hero h2{margin:11px 0 5px;font-size:28px;line-height:1.03;font-weight:900;letter-spacing:-.9px}
-.dlv-hero p{margin:0 0 13px;font-size:12px;color:rgba(255,255,255,.92);font-weight:500}
-.dlv-hero-btn{
-  display:inline-flex;align-items:center;gap:8px;border:none;background:#fff;color:var(--brand);
-  padding:10px 15px;border-radius:999px;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer;
+.dlv-catcar-pill{
+  display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;line-height:1.2;
+  background:#fff;color:var(--brand);font-size:9px;font-weight:800;letter-spacing:.65px;text-transform:uppercase;
+}
+.dlv-catcar-title{
+  margin:0;font-size:clamp(22px,6vw,26px);line-height:1.03;font-weight:900;letter-spacing:-.9px;color:#fff;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.dlv-catcar-sub{margin:0;font-size:11.5px;line-height:1.35;color:rgba(255,255,255,.92);font-weight:500}
+.dlv-catcar-cta{
+  display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--brand);
+  padding:9px 14px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;
   box-shadow:0 6px 16px rgba(98,35,8,.18);
 }
-.dlv-hero-btn span{font-size:16px;line-height:1}
-.dlv-hero-media{
-  position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:1;
-  width:122px;height:122px;border-radius:50%;overflow:hidden;background:#fff;
-  border:5px solid rgba(255,255,255,.95);box-shadow:0 12px 26px rgba(98,35,8,.25);
+.dlv-catcar-cta i{font-style:normal;font-size:15px;line-height:1}
+.dlv-catcar-photo{
+  position:relative;z-index:2;flex:none;width:42%;min-height:172px;border-radius:24px;overflow:hidden;
+  background:rgba(255,255,255,.16);box-shadow:0 10px 24px rgba(98,35,8,.25);
 }
-.dlv-hero-media img{width:100%;height:100%;object-fit:cover;display:block}
+.dlv-catcar-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.dlv-catcar-emoji{position:absolute;inset:0;display:grid;place-items:center;font-size:54px;background:rgba(255,255,255,.16)}
+.dlv-catcar-dots{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:10px;min-height:10px}
+.dlv-catcar-dot{
+  width:7px;height:7px;border-radius:999px;border:none;padding:0;background:#E7D3C2;cursor:pointer;
+  transition:width .25s ease,background .25s ease;
+}
+.dlv-catcar-dot.active{width:22px;background:var(--brand)}
 .dlv-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 10px}
 .dlv-section-head h2{margin:0;font-size:20px;font-weight:900;letter-spacing:-.4px;color:var(--ink)}
 .dlv-link{
@@ -394,6 +415,19 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
   position:absolute;top:9px;left:9px;z-index:4;background:rgba(255,255,255,.95);
   color:var(--brand);font-size:8.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
   padding:5px 9px;border-radius:999px;box-shadow:0 3px 10px rgba(31,19,13,.10);
+}
+.dlv-rating{
+  position:absolute;top:8px;right:8px;z-index:4;display:inline-flex;align-items:center;gap:3px;
+  background:rgba(31,19,13,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  color:#fff;padding:4px 7px;border-radius:999px;font-size:10px;font-weight:700;line-height:1;
+  box-shadow:0 3px 10px rgba(31,19,13,.18);
+}
+.dlv-rating .dlv-rating-star{color:#FFC53D;font-size:10.5px;line-height:1}
+.dlv-rating b{font-weight:800;letter-spacing:.1px}
+.dlv-rating small{font-size:8.5px;font-weight:600;opacity:.85}
+.dlv-rating.dlv-rating-none{
+  background:rgba(255,255,255,.92);color:#8A6F5C;font-size:8.5px;font-weight:700;
+  letter-spacing:.1px;padding:4px 7px;box-shadow:0 3px 10px rgba(31,19,13,.08);
 }
 .dlv-soldout{
   position:absolute;bottom:8px;left:8px;z-index:4;background:var(--danger);color:#fff;
@@ -442,6 +476,15 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 }
 .dlv-modal-tag{display:block;font-size:10.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--brand);margin-bottom:5px}
 .sheet-body h2{font-size:29px;font-weight:900;letter-spacing:-.8px;line-height:1.1;margin:0 0 7px}
+.dlv-modal-rating{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);font-weight:600;margin:0 0 10px}
+.dlv-modal-rating .dlv-stars{font-size:14px;letter-spacing:1.5px}
+.dlv-modal-rating b{color:var(--ink);font-size:13px;font-weight:800}
+.dlv-modal-rating.dlv-modal-rating-none{color:#A58C7A;font-weight:500}
+.dlv-stars{
+  display:inline-block;font-size:13px;line-height:1;letter-spacing:1.5px;color:#E7D7CB;
+  background:linear-gradient(90deg,#FFB020 0 var(--pct,0%),#E7D7CB var(--pct,0%) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
 .sheet-body .desc{font-size:13px;line-height:1.55;margin:0 0 14px;color:var(--muted)}
 .dlv-modal-price{font-size:28px;font-weight:900;color:var(--brand);letter-spacing:-.5px;line-height:1.05;margin:0 0 15px;display:flex;flex-direction:column}
 .dlv-modal-price .price-ves{font-size:10.5px !important;font-weight:500;color:var(--muted);margin-top:3px}
@@ -521,12 +564,13 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 }
 
 @media (max-width:380px){
-  .dlv-hero{padding:18px 15px;min-height:188px}
-  .dlv-hero-copy{max-width:65%}
-  .dlv-hero h2{font-size:25px}
-  .dlv-hero p{font-size:11px}
-  .dlv-hero-media{width:100px;height:100px;right:12px;border-width:4px}
-  .dlv-hero-btn{padding:9px 12px;font-size:11.5px}
+  .dlv-catcar-slide{min-height:190px;padding:12px;gap:10px;border-radius:28px}
+  .dlv-catcar-photo{width:40%;min-height:166px;border-radius:20px}
+  .dlv-catcar-copy{padding-left:2px;gap:7px}
+  .dlv-catcar-title{font-size:22px}
+  .dlv-catcar-sub{font-size:10.5px}
+  .dlv-catcar-cta{padding:8px 12px;font-size:11.5px}
+  .dlv-catcar-pill{font-size:8.5px;padding:4px 9px}
   .brand h1{font-size:20px}
   .rate-badge{display:none}
   .dlv-card-body h3{font-size:13.5px}
@@ -597,14 +641,9 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 
     <section id="view-menu" class="view hidden">
       <div class="dlv-home">
-        <div class="dlv-hero">
-          <div class="dlv-hero-copy">
-            <span class="dlv-hero-pill">DELIVERY · RETIRO</span>
-            <h2>Tu antojo,<br>a domicilio.</h2>
-            <p>Pide fácil y recíbelo caliente.</p>
-            <button type="button" class="dlv-hero-btn" onclick="document.getElementById('dlvMenuTitle').scrollIntoView({behavior:'smooth',block:'start'})">Ver el menú <span>→</span></button>
-          </div>
-          <div class="dlv-hero-media" style="display:none"><img id="dlvHeroImg" src="" alt="Producto destacado" loading="lazy"></div>
+        <div class="dlv-catcar" id="dlvCatCarousel" role="region" aria-roledescription="carrusel" aria-label="Categorías del menú">
+          <div class="dlv-catcar-track" id="dlvCatTrack"></div>
+          <div class="dlv-catcar-dots" id="dlvCatDots"></div>
         </div>
         <div class="dlv-section-head"><h2>¿Qué se te antoja?</h2></div>
         <div class="chips dlv-chips" id="chips"></div>
@@ -903,6 +942,8 @@ var NO_DETAILS_TYPES = ["efectivo", "tarjeta", "otro"];
 var NO_PROOF_TYPES = ["efectivo", "tarjeta", "otro"];
 var CATS = [ { id:"todos", name:"Todo", icon:"✨" } ];
 var MENU = [];
+var PRODUCT_RATINGS = {};
+var catCarousel = { index: 0, ids: [], timer: null, pauseUntil: 0, bound: false };
 var EXCHANGE_RATE = null;
 var EXCHANGE_RATE_TS = 0;
 
@@ -1383,6 +1424,7 @@ function setupCatalogRealtime() {
       // Refrescamos la vista actual sin recargar la página
       refreshCurrentView();
       renderMenu(); 
+      renderCategoryCarousel();
       if (state.view === 'guided') renderGuided();
     })
     // --- ESCUCHAR CATEGORÍAS ---
@@ -1401,6 +1443,7 @@ function setupCatalogRealtime() {
       
       renderChips();
       renderMenu(); 
+      renderCategoryCarousel();
       if (state.view === 'guided') renderGuided();
     })
     .subscribe();
@@ -1457,7 +1500,7 @@ function getLocation() {
 
 function startGuidedFlow() { guidedState = { step: 'food', viewingCategory: null, stepsOrder: ['food', 'drinks', 'desserts'] }; renderGuided(); go('guided'); }
 function showAllCategories() { guidedState.step = 'all'; guidedState.viewingCategory = null; renderGuided(); go('guided', 'all'); }
-function escapeGuidedFlow() { state.category = 'todos'; renderChips(); renderMenu(); go('menu'); toast("Explorando menú libre"); }
+function escapeGuidedFlow() { state.category = 'todos'; renderChips(); renderMenu(); syncCarouselToCategory('todos'); go('menu'); toast("Explorando menú libre"); }
 
 function getCategoryPhase(catName) {
   const n = catName.toLowerCase();
@@ -1708,9 +1751,239 @@ function clearProof() {
   setInlineError('proofError', '');
 }
 
+function selectMenuCategory(catId) {
+  state.category = catId;
+  pauseCategoryCarousel(8000);
+  renderChips();
+  renderMenu();
+  syncCarouselToCategory(catId);
+}
+
 function renderChips(){
   var wrap = $("#chips"); if(!wrap) return;
-  wrap.innerHTML = CATS.map(c => `<button type="button" class="dlv-chip${state.category === c.id ? ' active' : ''}" onclick="state.category='${c.id}'; renderChips(); renderMenu();">${esc(c.name)}</button>`).join("");
+  wrap.innerHTML = CATS.map(c => `<button type="button" class="dlv-chip${state.category === c.id ? ' active' : ''}" onclick="selectMenuCategory('${c.id}')">${esc(c.name)}</button>`).join("");
+}
+
+// =========================================================
+// Calificaciones de platos: promedio de los pedidos calificados
+// =========================================================
+function prefersReducedMotion() {
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+function getProductRating(id) {
+  var r = PRODUCT_RATINGS[String(id)];
+  if (!r) return null;
+  var avg = Number(r.avg), count = Number(r.count);
+  if (!isFinite(avg) || !(count > 0)) return null;
+  return { avg: Math.max(0, Math.min(5, avg)), count: Math.round(count) };
+}
+
+function ratingStarsHTML(avg) {
+  var pct = Math.max(0, Math.min(100, (Number(avg) || 0) / 5 * 100));
+  return `<span class="dlv-stars" style="--pct:${pct.toFixed(1)}%" aria-hidden="true">★★★★★</span>`;
+}
+
+function ratingChipHTML(id) {
+  var r = getProductRating(id);
+  if (!r) return `<span class="dlv-rating dlv-rating-none" title="Este plato aún no tiene calificaciones">Sin calificaciones</span>`;
+  var avgTxt = r.avg.toFixed(1);
+  var label = "Calificación promedio " + avgTxt + " de 5, basada en " + r.count + (r.count === 1 ? " pedido calificado" : " pedidos calificados");
+  return `<span class="dlv-rating" title="${label}" aria-label="${label}"><span class="dlv-rating-star" aria-hidden="true">★</span><b>${avgTxt}</b><small>(${r.count})</small></span>`;
+}
+
+function modalRatingHTML(id) {
+  var r = getProductRating(id);
+  if (!r) return `<div class="dlv-modal-rating dlv-modal-rating-none">${ratingStarsHTML(0)}<span>Sin calificaciones todavía</span></div>`;
+  var avgTxt = r.avg.toFixed(1);
+  return `<div class="dlv-modal-rating">${ratingStarsHTML(r.avg)}<b>${avgTxt}</b><span>· ${r.count} ${r.count === 1 ? 'calificación' : 'calificaciones'}</span></div>`;
+}
+
+async function loadProductRatings() {
+  try {
+    const { data, error } = await supabaseClient.rpc('get_product_ratings');
+    if (error) throw error;
+    var map = {};
+    (data || []).forEach(function (row) {
+      var id = row && row.product_id != null ? String(row.product_id) : '';
+      var avg = Number(row && row.rating_avg), count = Number(row && row.rating_count);
+      if (id && isFinite(avg) && count > 0) map[id] = { avg: avg, count: count };
+    });
+    PRODUCT_RATINGS = map;
+  } catch (e) {
+    // Si la RPC aún no está instalada, la tienda sigue funcionando y muestra "Sin calificaciones".
+    console.warn('No se pudieron cargar las calificaciones de los platos:', e);
+  }
+  if (state.view === 'menu') renderMenu();
+  if (state.view === 'guided') renderGuided();
+  if (state.modal) renderModal();
+}
+
+// =========================================================
+// Carrusel de categorías (automático, táctil y con puntos)
+// =========================================================
+var CATEGORY_PHOTO_PREFS = [
+  { test: /bebida/i, patterns: [/frape/i, /coca/i, /pepsi/i, /jugo|refresco|batido|malta/i] },
+  { test: /china/i, patterns: [/arroz frito/i, /chow mein/i, /pollo/i, /lumpia/i] },
+  { test: /especial/i, patterns: [/club house/i, /salchipapa/i, /patac/i, /pepito/i] },
+  { test: /hamburgues/i, patterns: [/bbq/i, /cl[aá]sica/i, /doble/i, /pollo/i, /vegetariana/i] },
+  { test: /mexican/i, patterns: [/fajita/i, /nachos/i, /burrito/i, /quesadilla/i, /taco/i] },
+  { test: /perro/i, patterns: [/especial/i, /doble/i, /hawaiano/i, /cl[aá]sico/i] },
+  { test: /pizza/i, patterns: [/pepperoni/i, /carn[ií]vora/i, /supreme/i, /hawaiana/i, /margarita/i] },
+  { test: /pollo/i, patterns: [/alitas/i, /asado/i, /crispy/i, /pechuga/i] },
+  { test: /postre/i, patterns: [/torta/i, /quesillo/i, /helado/i] }
+];
+
+function pickHeroProduct() {
+  var withImg = MENU.filter(function (p) { return (p.img || p.image_url) && p.available !== false; });
+  if (!withImg.length) withImg = MENU.filter(function (p) { return p.img || p.image_url; });
+  return withImg.find(function (p) { return /bbq/i.test(p.name || ''); })
+      || withImg.find(function (p) { return /burger|hamburg|pizza|pollo|combo/i.test(p.name || ''); })
+      || withImg[0] || null;
+}
+
+function getCategoryPhoto(cat) {
+  var items = MENU.filter(function (p) { return p.cat === String(cat.id) && (p.img || p.image_url); });
+  if (!items.length) return null;
+  var available = items.filter(function (p) { return p.available !== false; });
+  var pool = available.length ? available : items;
+  for (var i = 0; i < CATEGORY_PHOTO_PREFS.length; i++) {
+    if (CATEGORY_PHOTO_PREFS[i].test.test(cat.name || '')) {
+      var patterns = CATEGORY_PHOTO_PREFS[i].patterns;
+      for (var j = 0; j < patterns.length; j++) {
+        var pat = patterns[j];
+        var picked = pool.find(function (p) { return pat.test(p.name || ''); });
+        if (picked) return picked;
+      }
+      break;
+    }
+  }
+  return pool[0];
+}
+
+function updateCarouselDots() {
+  var dots = document.getElementById('dlvCatDots'); if (!dots) return;
+  Array.prototype.forEach.call(dots.children, function (dot, i) {
+    var active = i === catCarousel.index;
+    dot.classList.toggle('active', active);
+    dot.setAttribute('aria-current', active ? 'true' : 'false');
+  });
+}
+
+function goToCarouselSlide(index, smooth) {
+  var track = document.getElementById('dlvCatTrack'); if (!track) return;
+  var total = track.children.length; if (!total) return;
+  index = ((index % total) + total) % total;
+  catCarousel.index = index;
+  var w = track.clientWidth || 1;
+  try { track.scrollTo({ left: index * w, behavior: (smooth && !prefersReducedMotion()) ? 'smooth' : 'auto' }); }
+  catch (e) { track.scrollLeft = index * w; }
+  updateCarouselDots();
+}
+
+function syncCarouselToCategory(catId) {
+  if (!catCarousel.ids.length) return;
+  var idx = catCarousel.ids.indexOf(String(catId));
+  if (idx === -1) idx = 0;
+  goToCarouselSlide(idx, true);
+}
+
+function pauseCategoryCarousel(ms) { catCarousel.pauseUntil = Date.now() + (ms || 8000); }
+
+function stopCategoryCarousel() {
+  if (catCarousel.timer) { clearInterval(catCarousel.timer); catCarousel.timer = null; }
+}
+
+function startCategoryCarousel() {
+  stopCategoryCarousel();
+  if (prefersReducedMotion()) return;
+  catCarousel.timer = setInterval(function () {
+    if (state.view !== 'menu' || document.hidden) return;
+    if (Date.now() < catCarousel.pauseUntil) return;
+    var modal = document.getElementById('modal');
+    if (modal && !modal.classList.contains('hidden')) return;
+    var track = document.getElementById('dlvCatTrack');
+    if (!track || track.children.length < 2) return;
+    goToCarouselSlide(catCarousel.index + 1, true);
+  }, 4200);
+}
+
+function bindCategoryCarousel() {
+  if (catCarousel.bound) return;
+  var track = document.getElementById('dlvCatTrack'); if (!track) return;
+  catCarousel.bound = true;
+  var raf = null;
+  track.addEventListener('scroll', function () {
+    if (raf) return;
+    raf = requestAnimationFrame(function () {
+      raf = null;
+      var w = track.clientWidth || 1;
+      var idx = Math.round(track.scrollLeft / w);
+      if (idx !== catCarousel.index) { catCarousel.index = idx; updateCarouselDots(); }
+    });
+  }, { passive: true });
+  function userInteracted() { pauseCategoryCarousel(8000); }
+  ['pointerdown', 'touchstart', 'wheel'].forEach(function (ev) { track.addEventListener(ev, userInteracted, { passive: true }); });
+  track.addEventListener('focusin', userInteracted);
+}
+
+function renderCategoryCarousel() {
+  var track = document.getElementById('dlvCatTrack'), dots = document.getElementById('dlvCatDots');
+  if (!track || !dots) return;
+  var hero = pickHeroProduct();
+  var cats = (CATS || []).filter(function (c) { return c && String(c.id) !== 'todos'; });
+  var slides = [{
+    id: 'todos', label: 'Ver todo el menú', dotLabel: 'Ir a Todo el menú',
+    pill: 'Delivery · Retiro', titleHtml: 'Tu antojo,<br>a domicilio.',
+    sub: 'Pide fácil y recíbelo caliente.', cta: 'Ver el menú',
+    img: hero ? (hero.img || hero.image_url) : '',
+    alt: hero ? hero.name : 'Producto destacado', emoji: '🍔'
+  }];
+  cats.forEach(function (c) {
+    var photo = getCategoryPhoto(c);
+    var count = MENU.filter(function (p) { return p.cat === String(c.id) && p.available !== false; }).length;
+    slides.push({
+      id: String(c.id), label: 'Ver ' + c.name, dotLabel: 'Ir a ' + c.name,
+      pill: count + (count === 1 ? ' plato' : ' platos'), titleHtml: esc(c.name),
+      cta: 'Ver platos', img: photo ? (photo.img || photo.image_url) : '',
+      alt: photo ? photo.name : c.name, emoji: c.icon || '🍽️'
+    });
+  });
+  catCarousel.ids = slides.map(function (s) { return s.id; });
+  if (catCarousel.index >= slides.length) catCarousel.index = 0;
+  track.innerHTML = slides.map(function (s, i) {
+    return `<button type="button" class="dlv-catcar-slide" data-index="${i}" aria-label="${esc(s.label)}" onclick="selectCategoryFromCarousel(${i})">` +
+      `<span class="dlv-catcar-copy">` +
+        `<span class="dlv-catcar-pill">${esc(s.pill)}</span>` +
+        `<span class="dlv-catcar-title">${s.titleHtml}</span>` +
+        (s.sub ? `<span class="dlv-catcar-sub">${esc(s.sub)}</span>` : '') +
+        `<span class="dlv-catcar-cta">${esc(s.cta)} <i aria-hidden="true">→</i></span>` +
+      `</span>` +
+      `<span class="dlv-catcar-photo">${s.img ? `<img src="${esc(s.img)}" alt="${esc(s.alt)}" loading="lazy">` : `<span class="dlv-catcar-emoji">${esc(s.emoji)}</span>`}</span>` +
+    `</button>`;
+  }).join('');
+  dots.innerHTML = slides.map(function (s, i) {
+    return `<button type="button" class="dlv-catcar-dot" aria-label="${esc(s.dotLabel)}" onclick="goToCarouselSlide(${i}, true)"></button>`;
+  }).join('');
+  dots.style.display = slides.length > 1 ? '' : 'none';
+  updateCarouselDots();
+  requestAnimationFrame(function () {
+    var w = track.clientWidth || 1;
+    track.scrollLeft = catCarousel.index * w;
+  });
+  bindCategoryCarousel();
+}
+
+function selectCategoryFromCarousel(index) {
+  var id = catCarousel.ids[index];
+  if (!id) return;
+  if (state.query) {
+    state.query = '';
+    var s = document.getElementById('searchInput'); if (s) s.value = '';
+  }
+  selectMenuCategory(id);
+  var h = document.getElementById('dlvMenuTitle');
+  if (h) h.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
 }
 
 function productCardHTML(p) {
@@ -1721,6 +1994,7 @@ function productCardHTML(p) {
       <div class="dlv-card-img">
         ${img ? `<img src="${esc(img)}" alt="${esc(p.name)} - ${esc(p.desc || '')}" loading="lazy">` : `<span class="dlv-card-emoji">${p.emoji || '🍔'}</span>`}
         ${p.badge ? `<span class="dlv-badge">${esc(p.badge)}</span>` : ''}
+        ${ratingChipHTML(p.id)}
         ${!isAvail ? `<span class="dlv-soldout">Agotado</span>` : ''}
       </div>
       <div class="dlv-card-body">
@@ -1738,22 +2012,6 @@ function renderMenu(){
   var q = state.query.trim().toLowerCase();
   var items = MENU.filter(p => (state.category === "todos" || p.cat === state.category) && (!q || p.name.toLowerCase().includes(q)));
   var list = $("#menuList"); if (!list) return;
-
-  // Imagen destacada del hero (producto real del catálogo; si no hay fotos, se oculta)
-  var heroImg = document.getElementById("dlvHeroImg");
-  if (heroImg) {
-    var withImg = MENU.filter(function (p) { return p.img || p.image_url; });
-    var hp = withImg.find(function (p) { return /bbq/i.test(p.name || ""); })
-          || withImg.find(function (p) { return /burger|hamburg|pizza|pollo|combo/i.test(p.name || ""); })
-          || withImg[0];
-    if (hp) {
-      heroImg.src = hp.img || hp.image_url;
-      heroImg.alt = hp.name + (hp.desc ? " - " + hp.desc : "");
-      if (heroImg.parentElement) heroImg.parentElement.style.display = "";
-    } else if (heroImg.parentElement) {
-      heroImg.parentElement.style.display = "none";
-    }
-  }
   
   if (!MENU.length) { 
     list.innerHTML = getEmptyHTML("Menú en preparación", "Estamos cargando nuestros productos. Vuelve en un momento.", "🍽️"); 
@@ -1776,8 +2034,10 @@ function clearMenuFilters() {
   if (s) s.value = '';
   renderChips();
   renderMenu();
+  syncCarouselToCategory('todos');
+  pauseCategoryCarousel(9000);
   var h = document.getElementById('dlvMenuTitle');
-  if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (h) h.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
 }
 
 function openMapLink() {
@@ -1819,6 +2079,7 @@ function renderModal(){
       <div class="sheet-body">
         <span class="dlv-modal-tag">${esc(catName)}</span>
         <h2>${esc(p.name)}</h2>
+        ${modalRatingHTML(p.id)}
         <p class="desc">${esc(p.desc || p.description || '')}</p>
         <div class="dlv-modal-price">${money(p.price)}</div>
         <div class="dlv-hr"></div>
@@ -2047,9 +2308,10 @@ async function submitOrder() {
 async function renderTracking() {
   var trackDiv = $("#trackDynamic"); var code = localStorage.getItem('ff_current_order_code');
   if (!trackDiv) return;
-  if (!code) { trackDiv.innerHTML = getEmptyHTML("Sin pedidos recientes", "No tienes pedidos activos en este momento.", "🛵"); return; }
   if (window.clientOrderChannel) { supabaseClient.removeChannel(window.clientOrderChannel); window.clientOrderChannel = null; }
   if (window.trackingInterval) { clearInterval(window.trackingInterval); window.trackingInterval = null; }
+  window.fetchCurrentTracking = null;
+  if (!code) { trackDiv.innerHTML = getEmptyHTML("Sin pedidos recientes", "Cuando hagas un pedido podrás seguirlo aquí. Si ya pediste, busca tu código más abajo.", "🛵"); return; }
   
   trackDiv.innerHTML = `<div style="padding:0 20px;"><div class="skeleton skeleton-card" style="height:250px;"></div></div>`;
   
@@ -2074,7 +2336,16 @@ async function renderTracking() {
   async function fetchOrderAndUpdate() {
     const { data: orderArr, error } = await supabaseClient.rpc('get_order_by_code', { order_code: code });
     const order = orderArr && orderArr[0];
-    if (error || !order) { trackDiv.innerHTML = getErrorHTML("No pudimos encontrar tu pedido. Verifica el código.", "renderTracking"); return false; }
+    if (error) { trackDiv.innerHTML = getErrorHTML("No pudimos consultar tu pedido. Revisa tu conexión e inténtalo de nuevo.", "renderTracking"); return false; }
+    if (!order) {
+      // El código guardado ya no corresponde a un pedido existente: limpiarlo y mostrar un estado vacío, no un error.
+      localStorage.removeItem('ff_current_order_code');
+      if (window.trackingInterval) { clearInterval(window.trackingInterval); window.trackingInterval = null; }
+      if (window.clientOrderChannel) { supabaseClient.removeChannel(window.clientOrderChannel); window.clientOrderChannel = null; }
+      window.fetchCurrentTracking = null;
+      trackDiv.innerHTML = getEmptyHTML("Sin pedidos recientes", "Cuando hagas un pedido podrás seguirlo aquí. Si ya pediste, busca tu código más abajo.", "🛵");
+      return false;
+    }
     if (lastStatus !== order.status) { updateTrackingUI(order); if (lastStatus !== null) { toast("🔄 El estado de tu pedido ha cambiado"); playStatusBell(); } lastStatus = order.status; }
     return true;
   }
@@ -2149,6 +2420,7 @@ async function submitRating() {
     const { error } = await supabaseClient.rpc('rate_order', { order_code: currentOrderCodeToRate, order_rating: currentRating, order_review: comment });
     if (error) throw error;
     localStorage.setItem('rated_' + currentOrderCodeToRate, 'true'); localStorage.removeItem('ff_current_order_code'); 
+    loadProductRatings();
     document.getElementById('ratingBoxContent').innerHTML = `<div style="padding: 30px 10px; animation: bounceIn 0.5s ease;"><div style="font-size: 64px; margin-bottom: 12px;">🎉</div><h3 style="color: var(--ok); margin-bottom: 8px; font-size:24px; font-weight:900;">¡Gracias por tu opinión!</h3><p style="color: var(--muted); font-size: 14px;">Tu calificación ha sido enviada con éxito.</p></div>`;
     setTimeout(() => { closeRatingModal(); toast("⭐ Calificación guardada. ¡Gracias!"); }, 2000);
   } catch (err) { console.error(err); toast("Error al guardar la calificación. Intenta de nuevo."); btn.disabled = false; btn.textContent = "Enviar calificación"; }
@@ -2168,7 +2440,13 @@ function go(view, subview = null){
     if (window.trackingInterval) { clearInterval(window.trackingInterval); window.trackingInterval = null; }
     if (window.clientOrderChannel) { supabaseClient.removeChannel(window.clientOrderChannel); window.clientOrderChannel = null; }
   }
-  if (view === "menu") renderMenu(); 
+  if (view === "menu") {
+    renderMenu();
+    goToCarouselSlide(catCarousel.index, false);
+    startCategoryCarousel();
+  } else {
+    stopCategoryCarousel();
+  }
   if (view === "guided") renderGuided();
   if (view === "cart") renderCart(); 
   if (view === "checkout") renderCheckout();
@@ -2190,7 +2468,8 @@ function go(view, subview = null){
     if (err) { setInlineError("botNameError", err); return; }
     nameInput.value = name;
     saveName(name); document.getElementById("botWelcome").classList.add("hidden");
-    if (localStorage.getItem('ff_current_order_code')) { go('tracking'); } else { go('menu'); }
+    // La app siempre abre en el menú; el seguimiento solo se muestra si el cliente entra a "Pedido".
+    go('menu');
   });
 })();
 
@@ -2243,6 +2522,14 @@ document.addEventListener('visibilitychange', function() {
   }
 });
 
+var carouselResizeTimer = null;
+window.addEventListener('resize', function () {
+  clearTimeout(carouselResizeTimer);
+  carouselResizeTimer = setTimeout(function () {
+    if (state.view === 'menu') goToCarouselSlide(catCarousel.index, false);
+  }, 150);
+});
+
 async function init(){
   if (!supabaseClient) { showBootError(); return; }
   loadLocal();
@@ -2284,10 +2571,14 @@ async function init(){
 
   // Render inicial de todas las vistas
   renderChips();
+  renderCategoryCarousel();
   renderMenu();
   renderCart();
   renderCheckout();
   updateBadge();
+
+  // Calificaciones por plato (si la RPC aún no existe, se muestra "Sin calificaciones")
+  loadProductRatings();
 
   // Tasa de cambio USD -> Bs
   fetchExchangeRate();

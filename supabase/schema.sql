@@ -478,6 +478,35 @@ begin
 end;
 $function$;
 
+-- public.get_product_ratings
+-- Promedio y cantidad de pedidos calificados por producto. Solo agregados:
+-- no expone clientes, códigos de pedido ni comentarios.
+CREATE OR REPLACE FUNCTION public.get_product_ratings()
+ RETURNS TABLE(product_id uuid, rating_avg numeric, rating_count integer)
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+  with rated_items as (
+    select o.code, o.rating, item
+    from public.orders o
+    cross join lateral jsonb_array_elements(
+      case when jsonb_typeof(o.items) = 'array' then o.items else '[]'::jsonb end
+    ) as item
+    where o.rating between 1 and 5
+      and coalesce(item->>'id', '') ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+  ),
+  per_order as (
+    select distinct code, (item->>'id')::uuid as product_id, rating
+    from rated_items
+  )
+  select product_id,
+         round(avg(rating)::numeric, 2) as rating_avg,
+         count(*)::integer as rating_count
+  from per_order
+  group by product_id;
+$function$;
+
 -- public.register_driver_push
 CREATE OR REPLACE FUNCTION public.register_driver_push(driver_token text, sub_endpoint text, sub_p256dh text, sub_auth text, sub_user_agent text DEFAULT NULL::text)
  RETURNS boolean
@@ -708,6 +737,7 @@ revoke all on function public.mark_order_delivered(text, text, uuid) from public
 revoke all on function public.get_order_by_code(text) from public;
 revoke all on function public.confirm_order_received(text) from public;
 revoke all on function public.rate_order(text, integer, text) from public;
+revoke all on function public.get_product_ratings() from public;
 revoke all on function public.register_driver_push(text, text, text, text, text) from public;
 revoke all on function public.unregister_driver_push(text, text) from public;
 
@@ -718,6 +748,7 @@ grant execute on function public.mark_order_delivered(text, text, uuid) to anon,
 grant execute on function public.get_order_by_code(text) to anon, authenticated;
 grant execute on function public.confirm_order_received(text) to anon, authenticated;
 grant execute on function public.rate_order(text, integer, text) to anon, authenticated;
+grant execute on function public.get_product_ratings() to anon, authenticated;
 grant execute on function public.register_driver_push(text, text, text, text, text) to anon, authenticated;
 grant execute on function public.unregister_driver_push(text, text) to anon, authenticated;
 
@@ -732,7 +763,7 @@ commit;
 -- Verificación rápida:
 --   select tablename, rowsecurity from pg_tables where schemaname='public';
 --   select proname, proconfig from pg_proc p join pg_namespace n on n.oid=p.pronamespace
---     where n.nspname='public' and proname in ('verify_driver','get_driver_orders','mark_order_delivered','get_order_by_code','confirm_order_received','rate_order');
+--     where n.nspname='public' and proname in ('verify_driver','get_driver_orders','mark_order_delivered','get_order_by_code','confirm_order_received','rate_order','get_product_ratings');
 --
 -- Crear el primer administrador:
 --   1) Authentication → Users → Add user (email + contraseña).
@@ -754,4 +785,3 @@ commit;
 --
 -- Este esquema NO incluye: perfiles de otras apps, coupons, gift_cards, order_items,
 -- reviews, site_config, shipping_rates, receipts, etc. DLV Food es autónomo.
-
