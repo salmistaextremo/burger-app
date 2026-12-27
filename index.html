@@ -293,6 +293,248 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 .boot-error h2 { font-size: 22px; font-weight: 900; margin: 0 0 10px; color: var(--ink); }
 .boot-error p { font-size: 14px; color: var(--muted); line-height: 1.6; margin: 0 0 24px; max-width: 320px; }
 .boot-error .btn { max-width: 280px; }
+
+/* =========================================================
+   FASE 1 — INICIO/MENÚ Y DETALLE DE PRODUCTO
+   ========================================================= */
+:root{
+  --ink:#1F130D; --ink-2:#4A3428; --muted:#8A6F5C; --line:#F1E1D2;
+  --surface-2:#FFF4EA; --ok:#16A34A; --ok-soft:#ECFDF5;
+}
+#app{
+  background: radial-gradient(700px 380px at 100% -80px, rgba(255,178,122,.35), transparent 70%), var(--bg);
+  padding-bottom: 114px;
+}
+.hdr{
+  padding: 18px 20px 10px;
+  background: var(--bg);
+  opacity: .96;
+  border-bottom: 1px solid rgba(241,225,210,.55);
+}
+.brand h1{font-size:22px;letter-spacing:-.7px;font-weight:900}
+.logo{width:52px;height:52px;border-radius:17px;box-shadow:0 6px 18px rgba(82,42,18,.10);font-size:26px}
+.status{font-size:11.5px;font-weight:600}
+.rate-badge{font-size:9.5px;padding:3px 7px;background:rgba(255,255,255,.72);box-shadow:none;border:1px solid rgba(241,225,210,.8)}
+.icon-btn{width:44px;height:44px;border-radius:50%;box-shadow:0 6px 18px rgba(82,42,18,.10);font-size:18px;padding:0}
+.icon-btn svg{display:block}
+.search{margin-top:14px}
+.search input{
+  padding:15px 16px 15px 46px;border-radius:24px;font-size:14.5px;
+  box-shadow:0 8px 24px rgba(82,42,18,.07);
+}
+.search::before{
+  content:'';position:absolute;left:16px;top:50%;width:19px;height:19px;
+  transform:translateY(-50%);opacity:1;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A6F5C' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+.dlv-home{padding:4px 20px 28px}
+.dlv-hero{
+  position:relative;display:flex;align-items:center;min-height:196px;padding:20px 18px;
+  border-radius:32px;overflow:hidden;color:#fff;
+  background:linear-gradient(135deg,#FF5A1F 0%,#FF8C3F 100%);
+  box-shadow:0 16px 36px rgba(255,90,31,.22);
+}
+.dlv-hero::after{
+  content:'';position:absolute;width:190px;height:190px;right:-55px;top:-75px;
+  border-radius:50%;background:rgba(255,255,255,.12);
+}
+.dlv-hero-copy{position:relative;z-index:2;max-width:64%}
+.dlv-hero-pill{
+  display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;
+  background:#fff;color:var(--brand);font-size:9.5px;font-weight:800;letter-spacing:.7px;
+}
+.dlv-hero h2{margin:11px 0 5px;font-size:28px;line-height:1.03;font-weight:900;letter-spacing:-.9px}
+.dlv-hero p{margin:0 0 13px;font-size:12px;color:rgba(255,255,255,.92);font-weight:500}
+.dlv-hero-btn{
+  display:inline-flex;align-items:center;gap:8px;border:none;background:#fff;color:var(--brand);
+  padding:10px 15px;border-radius:999px;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer;
+  box-shadow:0 6px 16px rgba(98,35,8,.18);
+}
+.dlv-hero-btn span{font-size:16px;line-height:1}
+.dlv-hero-media{
+  position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:1;
+  width:122px;height:122px;border-radius:50%;overflow:hidden;background:#fff;
+  border:5px solid rgba(255,255,255,.95);box-shadow:0 12px 26px rgba(98,35,8,.25);
+}
+.dlv-hero-media img{width:100%;height:100%;object-fit:cover;display:block}
+.dlv-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 10px}
+.dlv-section-head h2{margin:0;font-size:20px;font-weight:900;letter-spacing:-.4px;color:var(--ink)}
+.dlv-link{
+  border:none;background:none;color:var(--brand);font-family:inherit;font-size:12.5px;font-weight:800;
+  cursor:pointer;padding:4px 0;
+}
+.dlv-chips{display:flex;gap:8px;overflow-x:auto;margin:0;padding:2px 0 8px;scrollbar-width:none}
+.dlv-chips::-webkit-scrollbar{display:none}
+.dlv-chip{
+  flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+  padding:9px 15px;border-radius:999px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+  transition:.2s;
+}
+.dlv-chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 14px rgba(255,90,31,.2)}
+.dlv-menu-head{scroll-margin-top:92px;margin-top:16px}
+
+.dlv-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:stretch;
+}
+.dlv-grid .state-container{grid-column:1/-1}
+.card.dlv-card{
+  border-radius:23px;overflow:hidden;background:var(--surface);border:none;
+  box-shadow:0 8px 24px rgba(82,42,18,.08);display:flex;flex-direction:column;
+}
+.card.dlv-card:active{transform:scale(.975)}
+.dlv-card-img{
+  position:relative;width:100%;height:clamp(108px,28vw,132px);overflow:hidden;
+  background:var(--surface-2);display:grid;place-items:center;flex:none;
+}
+.dlv-card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.dlv-card:active .dlv-card-img img{transform:scale(1.06)}
+.dlv-card-emoji{font-size:46px;opacity:.45;position:absolute;z-index:0}
+.dlv-badge{
+  position:absolute;top:9px;left:9px;z-index:4;background:rgba(255,255,255,.95);
+  color:var(--brand);font-size:8.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+  padding:5px 9px;border-radius:999px;box-shadow:0 3px 10px rgba(31,19,13,.10);
+}
+.dlv-soldout{
+  position:absolute;bottom:8px;left:8px;z-index:4;background:var(--danger);color:#fff;
+  font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:5px 8px;border-radius:8px;
+}
+.dlv-card-body{padding:11px 12px 12px;display:flex;flex-direction:column;flex:1;min-width:0}
+.dlv-card-body h3{margin:0 0 4px;font-size:14.5px;font-weight:800;line-height:1.25;letter-spacing:-.2px;color:var(--ink)}
+.dlv-card-body p{
+  margin:0;font-size:11px;line-height:1.4;color:var(--muted);font-weight:400;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  min-height:30px;
+}
+.dlv-card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;margin-top:auto;padding-top:8px}
+.dlv-price{font-size:18px;font-weight:900;color:var(--brand);letter-spacing:-.4px;line-height:1.1;display:flex;flex-direction:column}
+.dlv-price .price-ves{font-size:9px !important;font-weight:500;margin-top:2px;color:var(--muted)}
+.dlv-price .price-ves strong{color:var(--brand);font-weight:700}
+.dlv-add{
+  width:35px;height:35px;border-radius:50%;border:none;background:var(--brand);color:#fff;
+  font-size:22px;font-weight:700;line-height:1;display:grid;place-items:center;flex:none;cursor:pointer;
+  box-shadow:0 6px 14px rgba(255,90,31,.25);font-family:inherit;padding:0;
+}
+.dlv-add:active{transform:scale(.9)}
+.card.sold-out .dlv-card-img img{filter:grayscale(1);opacity:.55}
+
+/* Modal de producto */
+.modal{background:rgba(31,19,13,.62);backdrop-filter:blur(5px)}
+.sheet{max-height:94vh;border-radius:34px 34px 0 0;padding-bottom:0;background:var(--surface)}
+.sheet-hero{height:258px;border-radius:34px 34px 0 0;background:var(--surface-2)}
+.sheet-hero::after{
+  content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(31,19,13,.14),transparent 32%,rgba(31,19,13,.20));
+}
+.sheet-close{
+  left:18px;right:auto;top:18px;width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,.95);z-index:6;font-size:18px;box-shadow:0 8px 20px rgba(31,19,13,.18);
+}
+.dlv-sheet-badge{
+  position:absolute;left:18px;bottom:36px;z-index:5;background:var(--brand);color:#fff;
+  font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:7px 13px;border-radius:999px;
+}
+.dlv-sheet-emoji{font-size:120px;opacity:.35;z-index:0}
+.sheet-body{
+  position:relative;z-index:3;margin-top:-28px;background:var(--surface);
+  border-radius:30px 30px 0 0;padding:22px 20px 0;
+}
+.dlv-modal-tag{display:block;font-size:10.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--brand);margin-bottom:5px}
+.sheet-body h2{font-size:29px;font-weight:900;letter-spacing:-.8px;line-height:1.1;margin:0 0 7px}
+.sheet-body .desc{font-size:13px;line-height:1.55;margin:0 0 14px;color:var(--muted)}
+.dlv-modal-price{font-size:28px;font-weight:900;color:var(--brand);letter-spacing:-.5px;line-height:1.05;margin:0 0 15px;display:flex;flex-direction:column}
+.dlv-modal-price .price-ves{font-size:10.5px !important;font-weight:500;color:var(--muted);margin-top:3px}
+.dlv-modal-price .price-ves strong{color:var(--brand);font-weight:700}
+.dlv-hr{height:1px;background:var(--line);margin:0 0 16px}
+.dlv-extras-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.dlv-extras-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.3px;color:var(--ink)}
+.dlv-extras-head p{margin:3px 0 0;font-size:11px;color:var(--muted)}
+.dlv-extras-head > span{font-size:10.5px;color:var(--muted);padding-top:4px}
+.dlv-extra-row{
+  display:flex;align-items:center;gap:10px;padding:12px 13px;margin-bottom:8px;border-radius:16px;
+  background:var(--bg);border:2px solid transparent;cursor:pointer;transition:.15s;
+}
+.dlv-extra-row.selected{background:#FFF3EB;border-color:var(--brand)}
+.dlv-extra-row input{display:none}
+.dlv-check{
+  width:23px;height:23px;border-radius:50%;border:2px solid #C4AC9B;background:transparent;
+  display:grid;place-items:center;flex:none;font-size:12px;font-weight:800;color:transparent;transition:.15s;
+}
+.dlv-extra-row.selected .dlv-check{background:var(--brand);border-color:var(--brand);color:#fff}
+.dlv-extra-name{flex:1;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.25}
+.dlv-extra-row.selected .dlv-extra-name{font-weight:700}
+.dlv-extra-price{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.dlv-extra-row.selected .dlv-extra-price{color:var(--brand)}
+.dlv-qty-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 0 4px}
+.dlv-qty-row h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.3px}
+.dlv-qty-row p{margin:2px 0 0;font-size:11px;color:var(--muted)}
+.dlv-stepper{display:flex;align-items:center;gap:3px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px}
+.dlv-stepper button{
+  width:35px;height:35px;border-radius:50%;border:none;background:var(--surface);color:var(--ink);
+  font-size:22px;font-weight:700;line-height:1;display:grid;place-items:center;cursor:pointer;font-family:inherit;
+  box-shadow:0 2px 8px rgba(82,42,18,.08);padding:0;
+}
+.dlv-stepper button.plus{background:var(--brand);color:#fff;box-shadow:0 4px 10px rgba(255,90,31,.25)}
+.dlv-stepper span{min-width:29px;text-align:center;font-size:17px;font-weight:800}
+.dlv-notes-label{display:block;margin:15px 0 6px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.dlv-notes{
+  width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:16px;
+  padding:13px 14px;font-family:inherit;font-size:13.5px;color:var(--ink);outline:none;transition:.2s;
+}
+.dlv-notes:focus{border-color:var(--brand);background:var(--surface)}
+.dlv-notes::placeholder{color:#A58C7A}
+.dlv-sheet-foot{
+  position:sticky;bottom:0;z-index:8;display:flex;align-items:center;gap:12px;
+  margin:20px -20px 0;padding:13px 20px calc(13px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+  box-shadow:0 -10px 28px rgba(82,42,18,.06);
+}
+.dlv-sheet-total{display:flex;flex-direction:column;flex:none;min-width:84px}
+.dlv-sheet-total > span{font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.dlv-sheet-total #mUnit{font-size:22px;font-weight:900;color:var(--ink);line-height:1.05;display:flex;flex-direction:column}
+.dlv-sheet-total .price-ves{font-size:9.5px !important;font-weight:500;color:var(--muted);margin-top:2px}
+.dlv-sheet-total .price-ves strong{color:var(--brand);font-weight:700}
+.dlv-add-cart{
+  flex:1;border:none;background:var(--brand);color:#fff;border-radius:999px;padding:15px 12px;
+  font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(255,90,31,.26);
+  white-space:nowrap;
+}
+.dlv-add-cart:active{transform:scale(.97)}
+
+/* Barra inferior */
+.nav{
+  bottom:14px;width:calc(100% - 28px);max-width:480px;border-radius:44px;padding:8px 8px 9px;
+  background:rgba(255,255,255,.98);box-shadow:0 18px 44px rgba(82,42,18,.18);
+  border:1px solid rgba(241,225,210,.9);
+}
+.nav-btn{
+  border-radius:28px;padding:8px 2px 6px;gap:2px;font-size:10px;font-weight:700;color:#8A6F5C;
+}
+.nav-btn .ni{width:25px;height:25px;display:grid;place-items:center;font-size:22px}
+.nav-btn .ni svg{width:22px;height:22px;display:block}
+.nav-btn.active{color:var(--brand);background:var(--brand-soft)}
+.nav-btn.active .ni{transform:none}
+.nav-badge{
+  top:5px;right:50%;margin-right:-19px;border:2px solid var(--surface);
+  min-width:17px;height:17px;font-size:9px;border-radius:9px;
+}
+
+@media (max-width:380px){
+  .dlv-hero{padding:18px 15px;min-height:188px}
+  .dlv-hero-copy{max-width:65%}
+  .dlv-hero h2{font-size:25px}
+  .dlv-hero p{font-size:11px}
+  .dlv-hero-media{width:100px;height:100px;right:12px;border-width:4px}
+  .dlv-hero-btn{padding:9px 12px;font-size:11.5px}
+  .brand h1{font-size:20px}
+  .rate-badge{display:none}
+  .dlv-card-body h3{font-size:13.5px}
+  .dlv-card-body p{font-size:10.5px}
+  .dlv-price{font-size:16.5px}
+  .dlv-add{width:32px;height:32px;font-size:20px}
+  .dlv-sheet-total #mUnit{font-size:19px}
+  .dlv-add-cart{font-size:13px;padding:14px 9px}
+}
 </style>
 </head>
 <body>
@@ -332,12 +574,11 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
           </div>
         </div>
       </div>
-      <button class="icon-btn" id="btnHelp" title="Atención al cliente">💬</button>
+      <button class="icon-btn" id="btnMap" title="Ubicación" aria-label="Ver ubicación" onclick="openMapLink()"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></button>
     </div>
     <div class="search" id="searchWrap">
-      <input id="searchInput" type="search" placeholder="Buscar hamburguesa, combo, bebida…" autocomplete="off" maxlength="60" aria-label="Buscar en el menú">
+      <input id="searchInput" type="search" placeholder="Buscar en el menú…" autocomplete="off" maxlength="60" aria-label="Buscar en el menú">
     </div>
-    <div class="chips" id="chips"></div>
   </header>
 
   <main>
@@ -353,7 +594,23 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
       <div class="guided-actions-bar" id="guidedActions"></div>
     </section>
 
-    <section id="view-menu" class="view hidden" style="padding:0 20px;"><div id="menuList" class="menu-list"></div></section>
+    <section id="view-menu" class="view hidden">
+      <div class="dlv-home">
+        <div class="dlv-hero">
+          <div class="dlv-hero-copy">
+            <span class="dlv-hero-pill">DELIVERY · RETIRO</span>
+            <h2>Tu antojo,<br>a domicilio.</h2>
+            <p>Pide fácil y recíbelo caliente.</p>
+            <button type="button" class="dlv-hero-btn" onclick="document.getElementById('dlvMenuTitle').scrollIntoView({behavior:'smooth',block:'start'})">Ver el menú <span>→</span></button>
+          </div>
+          <div class="dlv-hero-media" style="display:none"><img id="dlvHeroImg" src="" alt="Producto destacado" loading="lazy"></div>
+        </div>
+        <div class="dlv-section-head"><h2>¿Qué se te antoja?</h2></div>
+        <div class="chips dlv-chips" id="chips"></div>
+        <div class="dlv-section-head dlv-menu-head" id="dlvMenuTitle"><h2>Populares</h2><button type="button" class="dlv-link" onclick="clearMenuFilters()">Ver todo →</button></div>
+        <div id="menuList" class="menu-list dlv-grid"></div>
+      </div>
+    </section>
     
     <section id="view-cart" class="view hidden"><div id="cartList"></div><div id="cartTotals"></div><div id="cartActions" style="padding-bottom:20px;"></div></section>
 
@@ -483,11 +740,11 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
   </main>
 
   <nav class="nav">
-    <button class="nav-btn" data-view="guided"><span class="ni">🤖</span>Asistente</button>
-    <button class="nav-btn" data-view="categories"><span class="ni">📋</span>Categorías</button>
-    <button class="nav-btn" data-view="cart"><span class="ni">🛒</span>Carrito<span class="nav-badge hidden" id="navBadge">0</span></button>
-    <button class="nav-btn" data-view="tracking"><span class="ni">🛵</span>Pedido</button>
-    <button class="nav-btn" data-view="help"><span class="ni">💬</span>Ayuda</button>
+    <button class="nav-btn" data-view="guided"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg></span>Asistente</button>
+    <button class="nav-btn" data-view="menu"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></span>Menú</button>
+    <button class="nav-btn" data-view="cart"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L20 8H6.2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></span>Carrito<span class="nav-badge hidden" id="navBadge">0</span></button>
+    <button class="nav-btn" data-view="tracking"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>Pedido</button>
+    <button class="nav-btn" data-view="help"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5z"/><circle cx="9" cy="10" r="1"/><circle cx="12" cy="10" r="1"/><circle cx="15" cy="10" r="1"/></svg></span>Ayuda</button>
   </nav>
   
   <div id="ratingModal" class="rating-modal">
@@ -1294,12 +1551,7 @@ function renderGuided() {
     if (items.length === 0) {
       content.innerHTML = getEmptyHTML("Sin productos", "No hay productos disponibles en esta categoría.", "🔍");
     } else {
-      content.innerHTML = `<div class="menu-list">${items.map(p => `
-        <article class="card" onclick="openProduct('${p.id}')">
-          <div class="card-img"><span class="card-emoji">${p.emoji}</span>${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}">` : ''}${p.badge ? `<span class="card-badge">${esc(p.badge)}</span>` : ''}</div>
-          <div class="card-body"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="card-foot"><span class="price">${money(p.price)}</span><button class="add-btn" onclick="event.stopPropagation(); openProduct('${p.id}')">+</button></div></div>
-        </article>`).join('')}
-      </div>`;
+      content.innerHTML = `<div class="menu-list dlv-grid">${items.map(productCardHTML).join('')}</div>`;
     }
     applyScrollAnimations(content);
   }
@@ -1457,13 +1709,50 @@ function clearProof() {
 
 function renderChips(){
   var wrap = $("#chips"); if(!wrap) return;
-  wrap.innerHTML = CATS.map(c => `<button style="flex:none;padding:10px 16px;border-radius:999px;border:none;background:${state.category === c.id ? 'var(--brand)' : 'var(--surface)'};color:${state.category === c.id ? '#fff' : 'var(--ink)'};font-size:13px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-sm);transition:.2s;" onclick="state.category='${c.id}'; renderChips(); renderMenu();">${c.icon} ${esc(c.name)}</button>`).join("");
+  wrap.innerHTML = CATS.map(c => `<button type="button" class="dlv-chip${state.category === c.id ? ' active' : ''}" onclick="state.category='${c.id}'; renderChips(); renderMenu();">${esc(c.name)}</button>`).join("");
+}
+
+function productCardHTML(p) {
+  const isAvail = p.available !== false;
+  const img = p.img || p.image_url;
+  return `
+    <article class="card dlv-card ${isAvail ? '' : 'sold-out'}" onclick="${isAvail ? `openProduct('${p.id}')` : ''}">
+      <div class="dlv-card-img">
+        ${img ? `<img src="${esc(img)}" alt="${esc(p.name)} - ${esc(p.desc || '')}" loading="lazy">` : `<span class="dlv-card-emoji">${p.emoji || '🍔'}</span>`}
+        ${p.badge ? `<span class="dlv-badge">${esc(p.badge)}</span>` : ''}
+        ${!isAvail ? `<span class="dlv-soldout">Agotado</span>` : ''}
+      </div>
+      <div class="dlv-card-body">
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.desc || '')}</p>
+        <div class="dlv-card-foot">
+          <span class="dlv-price">${money(p.price)}</span>
+          ${isAvail ? `<button type="button" class="dlv-add" aria-label="Agregar ${esc(p.name)}" onclick="event.stopPropagation(); openProduct('${p.id}')">+</button>` : ''}
+        </div>
+      </div>
+    </article>`;
 }
 
 function renderMenu(){
   var q = state.query.trim().toLowerCase();
   var items = MENU.filter(p => (state.category === "todos" || p.cat === state.category) && (!q || p.name.toLowerCase().includes(q)));
   var list = $("#menuList"); if (!list) return;
+
+  // Imagen destacada del hero (producto real del catálogo; si no hay fotos, se oculta)
+  var heroImg = document.getElementById("dlvHeroImg");
+  if (heroImg) {
+    var withImg = MENU.filter(function (p) { return p.img || p.image_url; });
+    var hp = withImg.find(function (p) { return /bbq/i.test(p.name || ""); })
+          || withImg.find(function (p) { return /burger|hamburg|pizza|pollo|combo/i.test(p.name || ""); })
+          || withImg[0];
+    if (hp) {
+      heroImg.src = hp.img || hp.image_url;
+      heroImg.alt = hp.name + (hp.desc ? " - " + hp.desc : "");
+      if (heroImg.parentElement) heroImg.parentElement.style.display = "";
+    } else if (heroImg.parentElement) {
+      heroImg.parentElement.style.display = "none";
+    }
+  }
   
   if (!MENU.length) { 
     list.innerHTML = getEmptyHTML("Menú en preparación", "Estamos cargando nuestros productos. Vuelve en un momento.", "🍽️"); 
@@ -1471,19 +1760,28 @@ function renderMenu(){
   }
   
   if (!items.length) { 
-    list.innerHTML = getEmptyHTML("Sin resultados", "No encontramos productos que coincidan con tu búsqueda.", "🔍", `<button class="btn-retry" onclick="state.query=''; document.getElementById('searchInput').value=''; renderMenu();">Limpiar búsqueda</button>`); 
+    list.innerHTML = getEmptyHTML("Sin resultados", "No encontramos productos que coincidan con tu búsqueda.", "🔍", `<button class="btn-retry" onclick="clearMenuFilters()">Limpiar búsqueda</button>`); 
     return; 
   }
   
-  list.innerHTML = items.map(p => {
-    const isAvail = p.available !== false;
-    return `
-    <article class="card ${isAvail ? '' : 'sold-out'}" onclick="${isAvail ? `openProduct('${p.id}')` : ''}">
-      <div class="card-img"><span class="card-emoji">${p.emoji}</span>${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)} - ${esc(p.desc)}">` : ''}${p.badge ? `<span class="card-badge">${esc(p.badge)}</span>` : ''}${!isAvail ? `<span class="sold-out-badge">Agotado</span>` : ''}</div>
-      <div class="card-body"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="card-foot"><span class="price">${money(p.price)}</span>${isAvail ? `<button class="add-btn" onclick="event.stopPropagation(); openProduct('${p.id}')">+</button>` : ''}</div></div>
-    </article>`;
-  }).join("");
+  list.innerHTML = items.map(productCardHTML).join("");
   applyScrollAnimations(list);
+}
+
+function clearMenuFilters() {
+  state.category = 'todos';
+  state.query = '';
+  var s = document.getElementById('searchInput');
+  if (s) s.value = '';
+  renderChips();
+  renderMenu();
+  var h = document.getElementById('dlvMenuTitle');
+  if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function openMapLink() {
+  if (CONFIG.mapsUrl) window.open(CONFIG.mapsUrl, '_blank', 'noopener');
+  else toast('La ubicación aún no está configurada');
 }
 
 function openProduct(id){ var p = findProduct(id); if (!p || p.available === false) return; state.modal = { product: p, qty: 1, extras: [], notes: "" }; renderModal(); $("#modal").classList.remove("hidden"); }
@@ -1491,26 +1789,53 @@ function closeModal(){ $("#modal").classList.add("hidden"); state.modal = null; 
 
 function renderModal(){
   var m = state.modal; var p = m.product;
+  var catObj = CATS.find(c => String(c.id) === String(p.cat));
+  var catName = catObj ? catObj.name : (p.category || 'Producto');
   var extrasHtml = p.extras.map((e, idx) => {
     const isChecked = m.extras.includes(e.name);
-    return `<label style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;background:var(--surface);border-radius:16px;margin-bottom:10px;cursor:pointer;font-size:15px;font-weight:600;box-shadow:var(--shadow-sm);border:2px solid ${isChecked ? 'var(--brand)' : 'transparent'};"><span>${esc(e.name)} <span style="color:var(--muted);font-weight:400;font-size:14px;">+${money(e.price)}</span></span><span style="display:flex;gap:10px"><input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleExtraAt(${idx}, this.checked)" style="display:none;"><span style="width:24px;height:24px;border-radius:8px;border:2px solid ${isChecked ? 'var(--brand)' : 'var(--line)'};display:grid;place-items:center;flex:none;font-size:14px;color:${isChecked ? '#fff' : 'transparent'};background:${isChecked ? 'var(--brand)' : 'transparent'};transition:.2s;">✓</span></span></label>`;
+    return `<label class="dlv-extra-row${isChecked ? ' selected' : ''}">
+      <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleExtraAt(${idx}, this.checked)">
+      <span class="dlv-check">✓</span>
+      <span class="dlv-extra-name">${esc(e.name)}</span>
+      <span class="dlv-extra-price">+ ${CONFIG.currency}${Number(e.price || 0).toFixed(2)}</span>
+    </label>`;
   }).join("");
+  var extrasBlock = (p.extras && p.extras.length) ? `
+    <div class="dlv-extras-head">
+      <div><h3>Personaliza tu pedido</h3><p>Elige los extras que quieras</p></div>
+      <span>Opcional</span>
+    </div>
+    <div class="dlv-extras">${extrasHtml}</div>` : '';
+  var img = p.img || p.image_url;
+  var total = (p.price + p.extras.filter(e => m.extras.includes(e.name)).reduce((a, e) => a + e.price, 0)) * m.qty;
   $("#modal").innerHTML = `
     <div class="sheet">
-      <div class="sheet-hero"><span style="font-size:120px;opacity:.35;position:absolute;z-index:0;">${p.emoji}</span>${p.img ? `<img src="${esc(p.img)}">` : ''}<button class="sheet-close" onclick="closeModal()">✕</button></div>
+      <div class="sheet-hero">
+        ${img ? `<img src="${esc(img)}" alt="${esc(p.name)}">` : `<span class="dlv-sheet-emoji">${p.emoji || '🍔'}</span>`}
+        ${p.badge ? `<span class="dlv-sheet-badge">${esc(p.badge)}</span>` : ''}
+        <button class="sheet-close" onclick="closeModal()" aria-label="Cerrar">✕</button>
+      </div>
       <div class="sheet-body">
-        <h2>${esc(p.name)}</h2><p class="desc">${esc(p.desc)}</p>
-        ${extrasHtml}
-        <div class="field" style="margin-top:20px;"><label>Instrucciones</label><input type="text" oninput="state.modal.notes=this.value.slice(0,120)" placeholder="Ej: sin cebolla" maxlength="120" value="${esc(m.notes)}" aria-label="Instrucciones del producto" style="width:100%;padding:16px;border-radius:16px;border:none;background:var(--bg);font-size:15px;font-family:inherit;outline:none;color:var(--ink);font-weight:500;"></div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin:24px 0;">
-          <div style="display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:16px;padding:6px;">
-            <button onclick="updateModalQty(-1)" style="width:44px;height:44px;border:none;background:var(--surface);border-radius:12px;font-size:22px;font-weight:700;cursor:pointer;color:var(--ink);box-shadow:var(--shadow-sm);">−</button>
-            <span id="mQtyDisplay" style="font-size:20px;font-weight:900;min-width:32px;text-align:center;">${m.qty}</span>
-            <button onclick="updateModalQty(1)" style="width:44px;height:44px;border:none;background:var(--surface);border-radius:12px;font-size:22px;font-weight:700;cursor:pointer;color:var(--ink);box-shadow:var(--shadow-sm);">+</button>
+        <span class="dlv-modal-tag">${esc(catName)}</span>
+        <h2>${esc(p.name)}</h2>
+        <p class="desc">${esc(p.desc || p.description || '')}</p>
+        <div class="dlv-modal-price">${money(p.price)}</div>
+        <div class="dlv-hr"></div>
+        ${extrasBlock}
+        <div class="dlv-qty-row">
+          <div><h3>Cantidad</h3><p>¿Cuántos quieres?</p></div>
+          <div class="dlv-stepper">
+            <button type="button" onclick="updateModalQty(-1)" aria-label="Menos">−</button>
+            <span id="mQtyDisplay">${m.qty}</span>
+            <button type="button" class="plus" onclick="updateModalQty(1)" aria-label="Más">+</button>
           </div>
-          <div style="font-size:26px;font-weight:900;color:var(--ink); display:flex; flex-direction:column; align-items:flex-end;" id="mUnit">${money((p.price + p.extras.filter(e=>m.extras.includes(e.name)).reduce((a,e)=>a+e.price,0)) * m.qty)}</div>
         </div>
-        <button class="btn btn-primary" onclick="addToCart()" style="width:100%;padding:20px;border-radius:20px;border:none;background:var(--brand);color:#FFFFFF;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(255,90,31,0.3);">Agregar al carrito</button>
+        <label class="dlv-notes-label" for="dlvNotes">Notas para la cocina</label>
+        <input id="dlvNotes" class="dlv-notes" type="text" oninput="state.modal.notes=this.value.slice(0,120)" placeholder="Ej: sin cebolla, salsa aparte…" maxlength="120" value="${esc(m.notes)}" aria-label="Notas para la cocina">
+        <div class="dlv-sheet-foot">
+          <div class="dlv-sheet-total"><span>Total</span><div id="mUnit">${money(total)}</div></div>
+          <button type="button" class="dlv-add-cart" onclick="addToCart()">Agregar al carrito</button>
+        </div>
       </div>
     </div>`;
 }
@@ -1836,8 +2161,8 @@ function go(view, subview = null){
   const searchWrap = document.getElementById("searchWrap"); if (searchWrap) searchWrap.style.display = view === "menu" ? "" : "none"; 
   const chipsEl = document.getElementById("chips"); if (chipsEl) chipsEl.style.display = view === "menu" ? "" : "none";
   $$(".nav-btn").forEach(b => b.classList.remove("active"));
-  if (view === 'guided' && subview === 'all') { const btn = document.querySelector('.nav-btn[data-view="categories"]'); if (btn) btn.classList.add('active'); } 
-  else { const btn = document.querySelector(`.nav-btn[data-view="${view}"]`); if (btn) btn.classList.add('active'); }
+  const activeBtn = document.querySelector(`.nav-btn[data-view="${view === 'guided' ? 'guided' : view}"]`);
+  if (activeBtn) activeBtn.classList.add('active');
   if (view !== "tracking") {
     if (window.trackingInterval) { clearInterval(window.trackingInterval); window.trackingInterval = null; }
     if (window.clientOrderChannel) { supabaseClient.removeChannel(window.clientOrderChannel); window.clientOrderChannel = null; }
@@ -1864,7 +2189,7 @@ function go(view, subview = null){
     if (err) { setInlineError("botNameError", err); return; }
     nameInput.value = name;
     saveName(name); document.getElementById("botWelcome").classList.add("hidden");
-    if (localStorage.getItem('ff_current_order_code')) { go('tracking'); } else { startGuidedFlow(); }
+    if (localStorage.getItem('ff_current_order_code')) { go('tracking'); } else { go('menu'); }
   });
 })();
 
@@ -1981,8 +2306,9 @@ async function init(){
     });
   }
 
-  // Botón de ayuda
-  $("#btnHelp").onclick = () => go("help");
+  // Botón de ubicación (el acceso a Ayuda queda en la barra inferior)
+  var btnMap = $("#btnMap");
+  if (btnMap) btnMap.onclick = openMapLink;
 
   // Aviso de cookies
   checkCookies();
