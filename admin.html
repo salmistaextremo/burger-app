@@ -785,7 +785,17 @@ function doLogin() {
   btn.disabled = true; btn.textContent = "Entrando..."; err.style.display = "none";
   supabaseClient.auth.signInWithPassword({ email, password }).then(({ data, error }) => {
     btn.disabled = false; btn.textContent = "Entrar al panel";
-    if (error) { err.textContent = "Correo o contraseña incorrectos."; err.style.display = "block"; } 
+    if (error) {
+      const raw = String(error.message || error.error_description || error.code || '');
+      if (/email.*(disabled|not enabled)|email_provider_disabled/i.test(raw)) {
+        err.textContent = "El inicio de sesión con correo está desactivado en Supabase. Activa Authentication → Sign In / Providers → Email.";
+      } else if (/invalid.*credentials|invalid_grant|invalid_credentials/i.test(raw)) {
+        err.textContent = "Correo o contraseña incorrectos.";
+      } else {
+        err.textContent = raw || "No se pudo iniciar sesión. Intenta de nuevo.";
+      }
+      err.style.display = "block";
+    }
   });
 }
 

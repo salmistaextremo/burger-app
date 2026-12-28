@@ -849,7 +849,7 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
         </div>
         <div class="dlv-section-head"><h2>¿Qué se te antoja?</h2></div>
         <div class="chips dlv-chips" id="chips"></div>
-        <div class="dlv-section-head dlv-menu-head" id="dlvMenuTitle"><h2>Populares</h2><button type="button" class="dlv-link" onclick="clearMenuFilters()">Ver todo →</button></div>
+        <div class="dlv-section-head dlv-menu-head" id="dlvMenuTitle"><h2 id="dlvMenuHeading">Todo el menú</h2><button type="button" class="dlv-link hidden" id="dlvMenuAllBtn" onclick="clearMenuFilters()">Ver todo →</button></div>
         <div id="menuList" class="menu-list dlv-grid"></div>
       </div>
     </section>
@@ -1994,6 +1994,7 @@ function handleProofUpload(e) {
     state.proofImage = ev.target.result; 
     $("#proofImg").src = state.proofImage;
     $("#proofPickerWrap").style.display = 'none';
+    $("#proofPreviewWrap").classList.remove('hidden');
     $("#proofPreviewWrap").style.display = 'block';
     setInlineError('proofError', '');
     toast("Comprobante adjuntado");
@@ -2005,6 +2006,7 @@ function clearProof() {
   state.proofImage = null; state.proofFile = null; 
   if($("#proofFile")) $("#proofFile").value = ""; 
   if($("#proofPickerWrap")) $("#proofPickerWrap").style.display = 'block'; 
+  if($("#proofPreviewWrap")) $("#proofPreviewWrap").classList.add('hidden');
   if($("#proofPreviewWrap")) $("#proofPreviewWrap").style.display = 'none'; 
   setInlineError('proofError', '');
 }
@@ -2270,6 +2272,17 @@ function renderMenu(){
   var q = state.query.trim().toLowerCase();
   var items = MENU.filter(p => (state.category === "todos" || p.cat === state.category) && (!q || p.name.toLowerCase().includes(q)));
   var list = $("#menuList"); if (!list) return;
+  var headingEl = document.getElementById('dlvMenuHeading');
+  var allBtn = document.getElementById('dlvMenuAllBtn');
+  var hasMenuFilter = !!(q || state.category !== 'todos');
+  if (headingEl) {
+    if (q) headingEl.textContent = 'Resultados';
+    else if (state.category !== 'todos') {
+      var currentCat = CATS.find(function (c) { return String(c.id) === String(state.category); });
+      headingEl.textContent = currentCat ? currentCat.name : 'Resultados';
+    } else headingEl.textContent = 'Todo el menú';
+  }
+  if (allBtn) allBtn.classList.toggle('hidden', !hasMenuFilter);
   
   if (!MENU.length) { 
     list.innerHTML = getEmptyHTML("Menú en preparación", "Estamos cargando nuestros productos. Vuelve en un momento.", "🍽️"); 
