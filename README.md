@@ -12,6 +12,8 @@ Es una PWA instalable, sin build ni framework: HTML + CSS + JS y Supabase.
 
 > **Instalación desde cero:** sigue la guía paso a paso en **`SETUP.md`** (Supabase, admin, VAPID, Vercel, push y verificación).
 
+> **Interfaz:** las tres apps comparten la identidad visual DLV (Outfit, crema y naranja). El Asistente del cliente y el panel Admin se renovaron en la Fase 5; consulta **`FASE5.md`** para el detalle y las pruebas.
+
 ## Puesta en marcha
 
 1. **Configura Supabase.** Crea un proyecto y copia `app-config.example.js` como `app-config.js`; rellena `supabaseUrl` y `supabaseAnonKey` (Settings → API).
