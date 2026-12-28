@@ -783,6 +783,216 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
   .dlv-lookup-row button { padding:0 14px; }
 }
 </style>
+
+<style id="dlv-fase5-assistant">
+/* ============================================================
+   FASE 5 — ASISTENTE
+   Bienvenida y flujo guiado con la identidad cálida de DLV.
+   ============================================================ */
+
+/* Bienvenida */
+#botWelcome.bot-overlay{
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+  padding:28px 20px calc(22px + env(safe-area-inset-bottom));
+  overflow-y:auto; text-align:center;
+  background:
+    radial-gradient(520px 380px at 106% -8%, rgba(255,122,69,.34), transparent 70%),
+    radial-gradient(480px 340px at -12% 104%, rgba(255,189,123,.30), transparent 72%),
+    var(--bg);
+  animation:fade .4s ease;
+}
+#botWelcome.bot-overlay::before{
+  content:''; position:fixed; inset:0; pointer-events:none;
+  background-image:radial-gradient(rgba(255,90,31,.16) 1.15px, transparent 1.15px);
+  background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse at center, #000 0%, transparent 72%);
+  mask-image:radial-gradient(ellipse at center, #000 0%, transparent 72%);
+  opacity:.55;
+}
+#botWelcome .bot-welcome-inner{position:relative; z-index:2; width:100%; max-width:392px; margin:auto; display:flex; flex-direction:column; align-items:center; gap:14px;}
+#botWelcome .bot-welcome-card{
+  position:relative; width:100%; padding:32px 24px 22px; overflow:hidden;
+  border-radius:34px; background:rgba(255,255,255,.93);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 30px 80px rgba(82,42,18,.15), inset 0 1px 0 #fff;
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+}
+#botWelcome .bot-welcome-card::before{
+  content:''; position:absolute; width:260px; height:260px; right:-140px; top:-150px; border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, rgba(255,140,63,.34), rgba(255,140,63,0) 70%); pointer-events:none;
+}
+#botWelcome .bot-welcome-card::after{
+  content:''; position:absolute; left:-80px; bottom:-110px; width:200px; height:200px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,196,128,.22), transparent 70%); pointer-events:none;
+}
+#botWelcome .bot-avatar{
+  position:relative; z-index:1; width:96px; height:96px; margin:0 auto 16px; padding:0;
+  border-radius:50%; background:#fff; box-shadow:0 14px 32px rgba(82,42,18,.14), 0 0 0 6px rgba(255,255,255,.6);
+  overflow:hidden; font-size:46px; display:grid; place-items:center;
+}
+#botWelcome .bot-avatar img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+#botWelcome .bot-kicker{
+  position:relative; z-index:1; display:inline-flex; align-items:center; gap:7px;
+  margin-bottom:13px; padding:7px 12px; border-radius:999px;
+  background:var(--brand-soft); color:var(--brand-d);
+  font-size:10px; font-weight:800; letter-spacing:1px; text-transform:uppercase;
+}
+#botWelcome .bot-kicker::before{content:''; width:6px; height:6px; border-radius:50%; background:var(--brand); box-shadow:0 0 0 3px rgba(255,90,31,.12);}
+#botWelcome .bot-title{position:relative; z-index:1; margin:0 0 10px; color:var(--ink); font-size:clamp(25px,7.2vw,30px); line-height:1.06; font-weight:900; letter-spacing:-1px;}
+#botWelcome .bot-title #botBrand{color:var(--brand);}
+#botWelcome .bot-sub{position:relative; z-index:1; max-width:300px; margin:0 auto 22px; color:var(--muted); font-size:14px; line-height:1.55; font-weight:400;}
+#botWelcome .bot-input-wrap{position:relative; z-index:1; width:100%; max-width:none;}
+#botWelcome .bot-label{display:block; margin:0 0 7px 4px; text-align:left; color:var(--ink-2); font-size:11.5px; font-weight:800; letter-spacing:.1px;}
+#botWelcome .bot-input{
+  width:100%; padding:15px 16px; border-radius:16px; border:1.5px solid transparent;
+  background:var(--surface-2); color:var(--ink); font-size:15px; font-weight:600; text-align:left;
+  box-shadow:none; transition:.2s;
+}
+#botWelcome .bot-input::placeholder{color:var(--muted); font-weight:400;}
+#botWelcome .bot-input:focus{background:#fff; border-color:var(--brand); box-shadow:0 0 0 4px rgba(255,90,31,.12);}
+#botWelcome .bot-input-wrap .inline-error{text-align:left; margin:7px 0 0 4px;}
+#botWelcome .bot-btn{
+  width:100%; margin-top:12px; padding:16px 18px; border-radius:16px; border:none;
+  background:linear-gradient(135deg,var(--brand-2),var(--brand)); color:#fff;
+  font-family:inherit; font-size:15px; font-weight:800; cursor:pointer;
+  box-shadow:0 14px 30px rgba(255,90,31,.26);
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  transition:transform .18s ease, box-shadow .18s ease, opacity .2s ease;
+}
+#botWelcome .bot-btn span{font-size:17px; line-height:1; transition:transform .18s ease;}
+#botWelcome .bot-btn:not(:disabled):hover span{transform:translateX(3px);}
+#botWelcome .bot-btn:not(:disabled):active{transform:scale(.98);}
+#botWelcome .bot-btn:disabled{opacity:1; background:var(--line); color:var(--muted); box-shadow:none; cursor:not-allowed;}
+#botWelcome .bot-steps{
+  position:relative; z-index:1; display:flex; align-items:center; justify-content:center; gap:7px;
+  margin-top:18px; padding-top:15px; border-top:1px dashed var(--line);
+  color:var(--muted); font-size:11px; font-weight:700;
+}
+#botWelcome .bot-steps span{display:inline-flex; align-items:center; gap:6px; white-space:nowrap;}
+#botWelcome .bot-steps b{width:18px; height:18px; border-radius:50%; background:var(--surface-2); color:var(--ink-2); display:grid; place-items:center; font-size:10px; font-weight:900;}
+#botWelcome .bot-steps i{width:16px; height:1px; background:var(--line); display:inline-block;}
+#botWelcome .bot-footnote{position:relative; z-index:2; margin:0; color:var(--muted); font-size:11px; line-height:1.5;}
+
+/* Flujo guiado */
+#view-guided .guided-header{position:static; top:auto; z-index:auto; padding:10px 20px 0; background:transparent;}
+.guided-topline{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 10px;}
+.guided-assistant-tag{
+  display:inline-flex; align-items:center; gap:7px; padding:6px 10px; border-radius:999px;
+  background:var(--brand-soft); color:var(--brand-d); font-size:10px; font-weight:800; letter-spacing:.8px; text-transform:uppercase; white-space:nowrap;
+}
+.guided-tag-dot{width:6px; height:6px; border-radius:50%; background:var(--brand); box-shadow:0 0 0 3px rgba(255,90,31,.13);}
+.guided-menu-link{
+  display:inline-flex; align-items:center; gap:5px; padding:6px 2px; border:none; background:none;
+  color:var(--muted); font-family:inherit; font-size:11.5px; font-weight:700; cursor:pointer; white-space:nowrap;
+  text-decoration:none;
+}
+.guided-menu-link span{color:var(--brand); font-size:14px; line-height:1;}
+.guided-menu-link:active{opacity:.6;}
+#view-guided .bot-bubble{
+  display:flex; align-items:flex-start; gap:12px; margin:0; padding:14px 16px;
+  border-radius:24px 24px 24px 8px; background:var(--surface);
+  border:1px solid rgba(241,225,210,.8); box-shadow:0 10px 28px rgba(82,42,18,.07);
+  animation:fade .35s ease;
+}
+#view-guided .bot-avatar-small{width:42px; height:42px; border-radius:50%; background:var(--brand-soft); border:2px solid #fff; box-shadow:0 6px 16px rgba(255,90,31,.15); flex:none; font-size:20px;}
+#view-guided .bot-text{font-size:14.5px; line-height:1.45; font-weight:600; color:var(--ink); align-self:center;}
+#view-guided .bot-text b{font-weight:800;}
+.guided-progress{
+  display:flex; align-items:center; gap:4px; margin:12px 0 0; padding:7px 8px;
+  border-radius:16px; background:rgba(255,255,255,.72); border:1px solid rgba(241,225,210,.75);
+  box-shadow:0 6px 18px rgba(82,42,18,.04);
+}
+.guided-step{display:inline-flex; align-items:center; gap:5px; padding:4px 7px; border-radius:999px; color:var(--muted); font-size:10.5px; font-weight:700; white-space:nowrap; letter-spacing:.1px;}
+.guided-step-dot{width:18px; height:18px; border-radius:50%; display:grid; place-items:center; background:var(--surface-2); color:var(--muted); font-size:10px; font-weight:900; line-height:1;}
+.guided-step.active{background:var(--brand-soft); color:var(--brand-d);}
+.guided-step.active .guided-step-dot{background:var(--brand); color:#fff; box-shadow:0 4px 10px rgba(255,90,31,.25);}
+.guided-step.done{color:var(--ink-2);}
+.guided-step.done .guided-step-dot{background:var(--ok-soft); color:var(--ok);}
+.guided-step-line{flex:1; height:1px; min-width:5px; background:var(--line);}
+.guided-progress-all{width:100%; padding:4px 2px; text-align:center; color:var(--muted); font-size:10.5px; font-weight:800; letter-spacing:.2px;}
+.guided-progress-all.is-ready{color:var(--ok);}
+
+#view-guided .guided-content{padding:14px 20px 172px;}
+#view-guided .cat-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:0;}
+#view-guided .cat-card{
+  position:relative; display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start;
+  padding:0; text-align:left; overflow:hidden; cursor:pointer; appearance:none; -webkit-appearance:none;
+  background:var(--surface); color:var(--ink); border:1px solid rgba(241,225,210,.75); border-radius:24px;
+  box-shadow:0 8px 24px rgba(82,42,18,.07); transition:transform .2s ease, box-shadow .2s ease;
+  font-family:inherit; min-width:0;
+}
+#view-guided .cat-card:active{transform:scale(.97); box-shadow:0 12px 28px rgba(82,42,18,.12);}
+#view-guided .cat-cover{position:relative; display:block; width:100%; height:112px; overflow:hidden; background:linear-gradient(135deg,#FFE8D9,#FFF6EE);}
+#view-guided .cat-cover img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+#view-guided .cat-cover::after{content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(to top, rgba(31,19,13,.30), transparent 58%);}
+#view-guided .cat-cover.no-photo::after{display:none;}
+#view-guided .cat-cover .icon{position:absolute; inset:0; display:grid; place-items:center; font-size:52px; line-height:1; z-index:1;}
+#view-guided .cat-cover .icon img{position:static; width:100%; height:100%; object-fit:cover;}
+#view-guided .cat-cover-badge{
+  position:absolute; top:9px; left:9px; z-index:2; width:30px; height:30px; border-radius:10px;
+  display:grid; place-items:center; overflow:hidden; background:rgba(255,255,255,.95);
+  box-shadow:0 4px 12px rgba(31,19,13,.14); font-size:16px;
+}
+#view-guided .cat-cover-badge img{position:static; width:100%; height:100%; object-fit:cover;}
+#view-guided .cat-cover-count{
+  position:absolute; bottom:8px; left:9px; z-index:2; padding:4px 8px; border-radius:999px;
+  background:rgba(31,19,13,.56); color:#fff; font-size:9.5px; font-weight:800; letter-spacing:.15px;
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+}
+#view-guided .cat-meta{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:11px 12px 12px;}
+#view-guided .cat-meta .name{color:var(--ink); font-size:14.5px; font-weight:800; line-height:1.2; letter-spacing:-.2px;}
+#view-guided .cat-go{width:26px; height:26px; border-radius:50%; display:grid; place-items:center; flex:none; background:var(--brand-soft); color:var(--brand); font-size:14px; font-weight:800; line-height:1;}
+#view-guided .guided-cat-head{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin:2px 2px 12px;}
+#view-guided .guided-cat-kicker{display:block; margin-bottom:3px; color:var(--brand); font-size:9.5px; font-weight:800; letter-spacing:.9px; text-transform:uppercase;}
+#view-guided .guided-cat-head h3{margin:0; color:var(--ink); font-size:22px; font-weight:900; line-height:1.1; letter-spacing:-.5px;}
+#view-guided .guided-cat-count{flex:none; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,.72); border:1px solid rgba(241,225,210,.8); color:var(--muted); font-size:11px; font-weight:700; white-space:nowrap;}
+
+.guided-done-card{
+  position:relative; overflow:hidden; padding:24px 18px 18px; text-align:center;
+  border-radius:26px; background:var(--surface); border:1px solid rgba(241,225,210,.8);
+  box-shadow:0 12px 30px rgba(82,42,18,.08);
+}
+.guided-done-card::before{content:''; position:absolute; width:200px; height:200px; right:-100px; top:-120px; border-radius:50%; background:radial-gradient(circle, rgba(255,140,63,.18), transparent 70%); pointer-events:none;}
+.guided-done-icon{position:relative; width:64px; height:64px; margin:0 auto 12px; border-radius:50%; display:grid; place-items:center; background:var(--brand-soft); font-size:30px; box-shadow:0 10px 24px rgba(255,90,31,.12);}
+.guided-done-card h3{position:relative; margin:0 0 6px; color:var(--ink); font-size:22px; font-weight:900; letter-spacing:-.5px;}
+.guided-done-card p{position:relative; margin:0 auto; max-width:260px; color:var(--muted); font-size:13px; line-height:1.5;}
+.guided-done-items{position:relative; display:flex; flex-direction:column; gap:8px; margin:16px 0 12px; padding:12px 14px; text-align:left; border-radius:16px; background:var(--surface-2);}
+.guided-done-item{display:flex; justify-content:space-between; gap:10px; color:var(--ink-2); font-size:13px; font-weight:600; line-height:1.35;}
+.guided-done-item b{color:var(--ink); font-weight:700; white-space:nowrap;}
+.guided-done-more{color:var(--muted); font-size:11px; font-weight:600; text-align:left;}
+.guided-done-total{position:relative; display:flex; align-items:center; justify-content:space-between; padding-top:11px; border-top:1px dashed var(--line); color:var(--muted); font-size:12px; font-weight:700;}
+.guided-done-total b{color:var(--brand); font-size:22px; font-weight:900; letter-spacing:-.5px;}
+
+#view-guided .guided-actions-bar{position:fixed; bottom:calc(102px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); width:100%; max-width:520px; padding:0 20px; display:flex; gap:10px; z-index:35; animation:fade .3s ease; pointer-events:none;}
+#view-guided .guided-actions-bar::before{
+  content:''; position:absolute; left:0; right:0; top:-26px; bottom:-102px; z-index:-1; pointer-events:none;
+  background:linear-gradient(to top, var(--bg) 0%, rgba(255,247,237,.9) 34%, rgba(255,247,237,0) 100%);
+}
+#view-guided .btn-guided{
+  flex:1; min-height:50px; padding:13px 14px; border-radius:16px; border:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:6px; font-family:inherit;
+  font-size:13.5px; font-weight:800; letter-spacing:.1px; transition:transform .18s ease, box-shadow .18s ease;
+  pointer-events:auto;
+}
+#view-guided .btn-guided:active{transform:scale(.97);}
+#view-guided .btn-guided-back{background:#fff; color:var(--ink); border:1px solid rgba(241,225,210,.9); box-shadow:0 10px 26px rgba(82,42,18,.1);}
+#view-guided .btn-guided-skip{background:linear-gradient(135deg,var(--brand-2),var(--brand)); color:#fff; box-shadow:0 12px 28px rgba(255,90,31,.26);}
+#view-guided .btn-guided-complete{background:var(--ok); color:#fff; box-shadow:0 12px 28px rgba(22,163,74,.24);}
+
+@media (max-width:380px){
+  #botWelcome.bot-overlay{padding-left:16px; padding-right:16px;}
+  #botWelcome .bot-welcome-card{padding:28px 18px 18px; border-radius:28px;}
+  #botWelcome .bot-avatar{width:84px; height:84px; margin-bottom:14px;}
+  #botWelcome .bot-steps{gap:5px; font-size:10px;}
+  #view-guided .guided-header{padding-left:16px; padding-right:16px;}
+  #view-guided .guided-content{padding-left:16px; padding-right:16px;}
+  #view-guided .guided-actions-bar{padding-left:16px; padding-right:16px;}
+  #view-guided .cat-cover{height:98px;}
+  #view-guided .cat-meta{padding:10px 10px 11px;}
+  #view-guided .cat-meta .name{font-size:13.5px;}
+  .guided-step-label{font-size:10px;}
+}
+</style>
 </head>
 <body>
 
@@ -799,13 +1009,23 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 
   <!-- PANTALLA DE BIENVENIDA -->
   <div id="botWelcome" class="bot-overlay hidden">
-    <div class="bot-avatar" id="botAvatar">🍔</div>
-    <h2 class="bot-title">¡Bienvenido a <span id="botBrand">DLV Food</span>!</h2>
-    <p class="bot-sub">Soy tu asistente. Dime tu nombre y te guiaré con botones para armar tu pedido en segundos. 👇</p>
-    <div class="bot-input-wrap">
-      <input id="botNameInput" class="bot-input" type="text" placeholder="Tu nombre" maxlength="60" autocomplete="given-name" aria-label="Tu nombre">
-      <div id="botNameError" class="inline-error"></div>
-      <button id="botStartBtn" class="bot-btn" disabled>Comenzar pedido →</button>
+    <div class="bot-welcome-inner">
+      <div class="bot-welcome-card">
+        <div class="bot-avatar" id="botAvatar">🍔</div>
+        <div class="bot-kicker">Tu asistente personal</div>
+        <h2 class="bot-title">¡Bienvenido a <span id="botBrand">DLV Food</span>!</h2>
+        <p class="bot-sub">Dime tu nombre y te guío con opciones para armar tu pedido en segundos.</p>
+        <div class="bot-input-wrap">
+          <label class="bot-label" for="botNameInput">¿Cómo te llamamos?</label>
+          <input id="botNameInput" class="bot-input" type="text" placeholder="Tu nombre" maxlength="60" autocomplete="given-name" aria-label="Tu nombre">
+          <div id="botNameError" class="inline-error"></div>
+          <button id="botStartBtn" class="bot-btn" disabled>Comenzar pedido <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="bot-steps" aria-hidden="true">
+          <span><b>1</b> Elige</span><i></i><span><b>2</b> Ajusta</span><i></i><span><b>3</b> Pide</span>
+        </div>
+      </div>
+      <p class="bot-footnote">Tu nombre se usa solo para identificar tu pedido.</p>
     </div>
   </div>
 
@@ -831,11 +1051,15 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
   <main>
     <section id="view-guided" class="view hidden">
       <div class="guided-header">
+        <div class="guided-topline">
+          <span class="guided-assistant-tag"><span class="guided-tag-dot" aria-hidden="true"></span> Asistente DLV</span>
+          <button type="button" class="guided-menu-link" onclick="escapeGuidedFlow()">Ver menú completo <span aria-hidden="true">→</span></button>
+        </div>
         <div class="bot-bubble">
           <div class="bot-avatar-small" id="guidedBotAvatar">🤖</div>
           <div class="bot-text" id="guidedBotText">Hola...</div>
         </div>
-        <div class="escape-btn" onclick="escapeGuidedFlow()">Prefiero ver el menú completo</div>
+        <div class="guided-progress" id="guidedProgress" aria-label="Progreso del pedido guiado"></div>
       </div>
       <div class="guided-content" id="guidedContent"></div>
       <div class="guided-actions-bar" id="guidedActions"></div>
@@ -1785,21 +2009,87 @@ function prevGuidedPhase() {
   }
 }
 
+function guidedCategoryCardHTML(c) {
+  const items = MENU.filter(function (p) { return p.cat === c.id; });
+  const available = items.filter(function (p) { return p.available !== false; });
+  let cover = null;
+  for (let i = 0; i < available.length; i++) {
+    const candidate = available[i].img || available[i].image_url;
+    if (candidate) { cover = candidate; break; }
+  }
+  const icon = c.icon || '🍽️';
+  const iconIsImage = /^https?:\/\//i.test(String(icon));
+  const iconHtml = iconIsImage ? `<img src="${esc(icon)}" alt="" loading="lazy">` : esc(icon);
+  const count = available.length;
+  const countLabel = count === 1 ? '1 opción' : count + ' opciones';
+  return `<button type="button" class="cat-card" data-cat="${esc(c.id)}" onclick="selectGuidedCategory(this.dataset.cat)">
+    <span class="cat-cover${cover ? '' : ' no-photo'}">
+      ${cover ? `<img src="${esc(cover)}" alt="${esc(c.name)}" loading="lazy">` : `<span class="icon">${iconHtml}</span>`}
+      ${cover ? `<span class="cat-cover-badge">${iconHtml}</span>` : ''}
+      <span class="cat-cover-count">${countLabel}</span>
+    </span>
+    <span class="cat-meta"><span class="name">${esc(c.name)}</span><span class="cat-go" aria-hidden="true">→</span></span>
+  </button>`;
+}
+
+function guidedCategorySummaryHTML(cat, count) {
+  const label = count === 1 ? '1 opción' : count + ' opciones';
+  return `<div class="guided-cat-head">
+    <div><span class="guided-cat-kicker">Categoría</span><h3>${esc(cat.name)}</h3></div>
+    <span class="guided-cat-count">${label}</span>
+  </div>`;
+}
+
+function renderGuidedProgress() {
+  const el = document.getElementById('guidedProgress');
+  if (!el) return;
+  if (guidedState.step === 'done') {
+    el.innerHTML = state.cart.length
+      ? '<div class="guided-progress-all is-ready">✓ Pedido armado. Revísalo cuando quieras.</div>'
+      : '<div class="guided-progress-all">Sin productos por ahora</div>';
+    return;
+  }
+  if (guidedState.step === 'all') {
+    el.innerHTML = '<div class="guided-progress-all">Explorando todas las categorías</div>';
+    return;
+  }
+  const steps = [{ key: 'food', label: 'Comida' }, { key: 'drinks', label: 'Bebida' }, { key: 'desserts', label: 'Postre' }];
+  let current = -1;
+  for (let i = 0; i < steps.length; i++) { if (steps[i].key === guidedState.step) { current = i; break; } }
+  el.innerHTML = steps.map(function (s, i) {
+    const cls = i < current ? 'done' : (i === current ? 'active' : '');
+    return `<span class="guided-step ${cls}"${i === current ? ' aria-current="step"' : ''}><span class="guided-step-dot">${i < current ? '✓' : (i + 1)}</span><span class="guided-step-label">${s.label}</span></span>`;
+  }).join('<span class="guided-step-line" aria-hidden="true"></span>');
+}
+
 function renderGuided() {
   const content = document.getElementById('guidedContent');
   const textEl = document.getElementById('guidedBotText');
   const actionsEl = document.getElementById('guidedActions');
   if (!content || !textEl || !actionsEl) return;
+  renderGuidedProgress();
   
   if (guidedState.step === 'done') {
+    const qty = state.cart.reduce((a, i) => a + i.qty, 0);
+    const subtotal = state.cart.reduce((a, i) => a + (Number(i.unit) || 0) * i.qty, 0);
     if (state.cart.length === 0) {
       textEl.innerHTML = `Parece que tu carrito está vacío, <b>${esc(state.clientName)}</b>. 🛒<br><br>¿Quieres volver a explorar las categorías para elegir algo?`;
       actionsEl.innerHTML = `<button class="btn-guided btn-guided-back" onclick="showAllCategories()">📋 Ver Categorías</button>`;
-      content.innerHTML = getEmptyHTML("Carrito vacío", "Explora nuestras categorías para armar tu pedido.", "🛍️");
+      content.innerHTML = `<div class="guided-done-card"><div class="guided-done-icon">🛒</div><h3>Tu carrito está vacío</h3><p>Elige una categoría y agrega algo rico para empezar.</p></div>`;
     } else {
       textEl.innerHTML = `¡Excelente elección, <b>${esc(state.clientName)}</b>! 🎉<br><br>Ya tienes todo tu pedido armado. ¿Quieres revisar tu carrito para confirmar?`;
-      actionsEl.innerHTML = `<button class="btn-guided btn-guided-complete" onclick="go('cart')">🛒 Ver mi carrito</button><button class="btn-guided btn-guided-back" onclick="showAllCategories()">📋 Ver Categorías</button>`;
-      content.innerHTML = getEmptyHTML("Pedido listo", "Presiona 'Ver mi carrito' para finalizar.", "🛍️");
+      actionsEl.innerHTML = `<button class="btn-guided btn-guided-complete" onclick="go('cart')">🛒 Ver mi carrito (${qty})</button><button class="btn-guided btn-guided-back" onclick="showAllCategories()">📋 Ver Categorías</button>`;
+      const itemsPreview = state.cart.slice(0, 4).map(function (i) {
+        return `<div class="guided-done-item"><span>${i.qty}× ${esc(i.name)}</span><b>${money((Number(i.unit) || 0) * i.qty)}</b></div>`;
+      }).join('');
+      const more = state.cart.length > 4 ? `<div class="guided-done-more">+ ${state.cart.length - 4} producto(s) más</div>` : '';
+      content.innerHTML = `<div class="guided-done-card">
+        <div class="guided-done-icon">🎉</div>
+        <h3>¡Pedido listo!</h3>
+        <p>Revisa tu carrito y confirma tu pedido cuando estés listo.</p>
+        <div class="guided-done-items">${itemsPreview}${more}</div>
+        <div class="guided-done-total"><span>Subtotal</span><b>${money(subtotal)}</b></div>
+      </div>`;
     }
     applyScrollAnimations(content); return;
   }
@@ -1811,7 +2101,7 @@ function renderGuided() {
     actionsEl.innerHTML = btnHtml;
     const allCats = getFilteredCategories('all');
     if (allCats.length === 0) { content.innerHTML = getEmptyHTML("Sin categorías", "No se encontraron categorías disponibles.", "🍽️", `<button class="btn btn-primary" style="margin-top:20px; width:auto; padding:12px 24px;" onclick="startGuidedFlow()">Reintentar</button>`); applyScrollAnimations(content); return; }
-    let gridHtml = allCats.map(c => `<div class="cat-card" onclick="selectGuidedCategory('${c.id}')"><span class="icon">${c.icon || '🍽️'}</span><span class="name">${esc(c.name)}</span></div>`).join('');
+    let gridHtml = allCats.map(guidedCategoryCardHTML).join('');
     content.innerHTML = `<div class="cat-grid">${gridHtml}</div>`; applyScrollAnimations(content); return;
   }
 
@@ -1831,10 +2121,10 @@ function renderGuided() {
     if (guidedState.step !== 'food') { btnHtml += `<button class="btn-guided btn-guided-back" onclick="prevGuidedPhase()">← Regresar</button>`; }
     btnHtml += `<button class="btn-guided btn-guided-skip" onclick="skipGuidedPhase()">Continuar ➔</button>`;
     actionsEl.innerHTML = btnHtml;
-    let gridHtml = currentPhaseCats.map(c => `<div class="cat-card" onclick="selectGuidedCategory('${c.id}')"><span class="icon">${c.icon || '🍽️'}</span><span class="name">${esc(c.name)}</span></div>`).join('');
+    let gridHtml = currentPhaseCats.map(guidedCategoryCardHTML).join('');
     content.innerHTML = `<div class="cat-grid">${gridHtml}</div>`; applyScrollAnimations(content);
   } else {
-    const catObj = CATS.find(c => c.id === guidedState.viewingCategory);
+    const catObj = CATS.find(c => c.id === guidedState.viewingCategory) || { name: 'Categoría' };
     if (guidedState.step === 'food') textEl.innerHTML = `Aquí tienes nuestras opciones de <b>${esc(catObj.name)}</b>. ¿Qué te provoca?`;
     else if (guidedState.step === 'drinks') textEl.innerHTML = `Nuestras bebidas de <b>${esc(catObj.name)}</b>. ¿Cuál te llevas?`;
     else if (guidedState.step === 'desserts') textEl.innerHTML = `Mira estos postres de <b>${esc(catObj.name)}</b>. ¡Se ven deliciosos!`;
@@ -1849,16 +2139,17 @@ function renderGuided() {
     }
     actionsEl.innerHTML = btnHtml;
     const items = MENU.filter(p => p.cat === guidedState.viewingCategory && p.available !== false);
+    const catHead = guidedCategorySummaryHTML(catObj, items.length);
     if (items.length === 0) {
-      content.innerHTML = getEmptyHTML("Sin productos", "No hay productos disponibles en esta categoría.", "🔍");
+      content.innerHTML = catHead + getEmptyHTML("Sin productos", "No hay productos disponibles en esta categoría.", "🔍");
     } else {
-      content.innerHTML = `<div class="menu-list dlv-grid">${items.map(productCardHTML).join('')}</div>`;
+      content.innerHTML = catHead + `<div class="menu-list dlv-grid">${items.map(productCardHTML).join('')}</div>`;
     }
     applyScrollAnimations(content);
   }
 }
 
-function selectGuidedCategory(catId) { guidedState.viewingCategory = catId; renderGuided(); }
+function selectGuidedCategory(catId) { guidedState.viewingCategory = catId; renderGuided(); window.scrollTo(0, 0); }
 
 function copyToClipboard(text) {
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => toast("✅ Copiado")).catch(() => fallbackCopy(text));
