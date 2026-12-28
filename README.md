@@ -17,6 +17,7 @@ Es una PWA instalable, sin build ni framework: HTML + CSS + JS y Supabase.
 1. **Configura Supabase.** Crea un proyecto y copia `app-config.example.js` como `app-config.js`; rellena `supabaseUrl` y `supabaseAnonKey` (Settings → API).
 2. **Importa la base de datos.** Ejecuta `supabase/schema.sql` en el SQL Editor. Incluye todas las tablas, RLS, RPCs, triggers, buckets y la publicación Realtime de DLV Food. Para una instalación nueva no ejecutes las migraciones 03–15 por separado: `schema.sql` ya las incorpora (la 15 crea `get_product_ratings`).
 3. **Crea el admin y regístralo.** En Authentication → Users crea el usuario; luego ejecuta `insert into public.dlv_admins(user_id) select id from auth.users where email = 'tu-correo';`. Desactiva el registro público. El admin usa la allowlist `dlv_admins`, no el rol `authenticated` a secas.
+   Mantén **Authentication → Sign In / Providers → Email** activado: el panel admin inicia sesión con correo y contraseña; si desactivas Email, ninguna contraseña funcionará. El registro público debe seguir desactivado.
 4. **Entra al admin** (`/admin.html`) con ese usuario. La tarjeta **"Configura tu restaurante"** te guía: WhatsApp, marca, pagos, categorías y productos.
 5. **Personaliza la marca** en *Negocio → Diseño y Colores*: color principal, color de fondo, logo y paletas rápidas. Se aplica al cliente y al repartidor al recargar.
 6. **Despliega en Vercel**: importa el repo, framework "Other", sin build. Las cabeceras de seguridad y la CSP ya están en `vercel.json`.

@@ -26,6 +26,7 @@ Deben aparecer las 9 tablas con `rowsecurity = true`.
 
 1. **Authentication → Users → Add user**: crea el admin con email y contraseña. Márcalo como confirmado (el dashboard lo hace).
 2. **Authentication → Sign In / Providers → Email**:
+   - Deja **Enable Email provider** ACTIVADO. Es lo que permite que el admin inicie sesión con correo y contraseña; si lo desactivas, el panel rechaza cualquier contraseña.
    - Desactiva **Allow new users to sign up**.
    - Activa **Confirm email** (deja `mailer_autoconfirm = false`).
    - Desactiva sign-in anónimo si aparece la opción.
@@ -43,6 +44,7 @@ on conflict (user_id) do nothing;
 ```text
 GET https://TU-PROYECTO.supabase.co/auth/v1/settings
 → disable_signup = true
+→ external.email = true
 ```
 
 ## 3. Configurar `app-config.js`
